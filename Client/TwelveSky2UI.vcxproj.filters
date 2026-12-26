@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="UI\BASICUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\CAPSULE_SHOPUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\CHOICEUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\CHUGSOUNG_WAR_UI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\DRUNKUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\INVENUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\MIXSKILLUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_MAKE_ITEM.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_ENCHANT.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SAVE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SHOP.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_STORE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_UNSEAL.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="NPCUI.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\PSHOPUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\SPECIAL_SHOP.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRADEUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="S07_GUI01.cpp">
+      <Filter>Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Server\Header\Protocol\MyAnimal.cpp">
+      <Filter>Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Server\Header\Protocol\MyFactor.cpp">
+      <Filter>Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\SKILLUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\STATUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\FRIENDUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\GUILDUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\OPTIONUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\PARTYUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\QUESTUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_DOWN_GRADE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_UP_GRADE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_UPLV.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRIBEBANKUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRIBEUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRIBEVOTEUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\HELPUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\HERORANKUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\AVATARUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\BOX_CBOXUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\BOX_MBOXUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_CASH_SHOP.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_MAKE_PET.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_BLOOD_SHOP.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRIBENOTICEUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\AUTOUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\ANIMALUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\BONUSUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRIBESKILLUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\COSTUMEUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\HOISUNDO_UI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\GUILD_RANKING_UI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\RANK_BUFF_UI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRIBENOTIFYUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\AUTOCHECKUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\BOARDUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SKY_UP.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SEARCH_BUY.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_QUEST.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_MEET_ELDER.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_LEARN_SKILL.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_GUILD_CREATE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_JOIN_NANGIN.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TELEPORT.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SOCKET_REMOVE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_STAT_RESET.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_GUILD_EXPAND.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SOCKET_GEM_REMOVE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_CAPTIAN_GUARD.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SOCKET_ITEM.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SOCKET_GEM_MAKE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_B4G_ENTER.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_COMBINE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_DICE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_CLAN_LEADER.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_CONVERT_TEACH_POINT_TO_CP.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_EXCHANGE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_LEARN_SKILL2.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_CLAN_WEAPON.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_CONVERT_CP_TO_ITEM.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_UPGRADE_HALO.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_UPGRADE_TITLE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_UPGRADE_REBIRTH.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_CONVERT_PLAY_TIME_TO_TEACH_POINT.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_DESTROY.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_WAR_ENTER.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_WAR_REGISTER.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_045.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SKY_CLAN_BACK_TRIBE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_Fortress_Lost_Soul.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_TO_TOWN.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_050.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TIME_EFFECT.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_VOD.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_REFINE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TRANSFER_SCROLL.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_SOCKET_EXTEND.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_GUARD.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_DAILY_MISSION.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_001_TALK.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_003_EXIT.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ITEM_ABILITY.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_RWH.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_REFINE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_UNSEAL.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_UPGRADE.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_REQUIEM_R.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI_NPC\NPC_TRANSFER_ACCOUNT.cpp">
+      <Filter>UI_NPC</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\INVENUI_HOVER.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="webui\method_dispatcher.cpp">
+      <Filter>webui</Filter>
+    </ClCompile>
+    <ClCompile Include="webui\WebBrowser.cpp">
+      <Filter>webui</Filter>
+    </ClCompile>
+    <ClCompile Include="webui\WebScript.cpp">
+      <Filter>webui</Filter>
+    </ClCompile>
+    <ClCompile Include="webui\webui.cpp">
+      <Filter>webui</Filter>
+    </ClCompile>
+    <ClCompile Include="webui\FileWatcher.cpp">
+      <Filter>webui</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\INVENUI_RIGHT_CLICK.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\TRAVELSTORE_UI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\WORLDCHATUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\STELLARUI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\DREWARD_UI.cpp">
+      <Filter>UI</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Server\Header\Protocol\MyAnimal.h">
+      <Filter>Sources</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Server\Header\Protocol\MyFactor.h">
+      <Filter>Sources</Filter>
+    </ClInclude>
+    <ClInclude Include="NPCUI.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="H07_GUI.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="webui\method_dispatcher.h">
+      <Filter>webui</Filter>
+    </ClInclude>
+    <ClInclude Include="webui\WebBrowser.h">
+      <Filter>webui</Filter>
+    </ClInclude>
+    <ClInclude Include="webui\WebScript.h">
+      <Filter>webui</Filter>
+    </ClInclude>
+    <ClInclude Include="webui\webui.h">
+      <Filter>webui</Filter>
+    </ClInclude>
+    <ClInclude Include="util\string.h">
+      <Filter>util</Filter>
+    </ClInclude>
+    <ClInclude Include="webui\FileWatcher.h">
+      <Filter>webui</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{049d712a-b470-4457-8706-e7c42610d586}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI">
+      <UniqueIdentifier>{c00779bc-86e3-41c4-ac9e-25ebb32f74e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI_NPC">
+      <UniqueIdentifier>{f3795a74-96b3-43fe-b72f-07846daa0e65}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers">
+      <UniqueIdentifier>{3163b19b-38bc-4f5d-9112-e344de3d2743}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources">
+      <UniqueIdentifier>{5987a788-a857-4b0a-b84f-77a9a156b715}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="webui">
+      <UniqueIdentifier>{408c12ac-3943-463f-bcac-82d5abbcbc05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="util">
+      <UniqueIdentifier>{35f73f3a-11a8-4104-a04a-8a255b4e45f8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

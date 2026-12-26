@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="HttpModule.cpp" />
+    <ClCompile Include="detectvm\src\antivm.cpp" />
+    <ClCompile Include="AntiMultiClientModule.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="anti\Utils.cpp">
+      <Filter>anti</Filter>
+    </ClCompile>
+    <ClCompile Include="anti\vmware.cpp">
+      <Filter>anti</Filter>
+    </ClCompile>
+    <ClCompile Include="anti\virtualbox.cpp">
+      <Filter>anti</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="http-client">
+      <UniqueIdentifier>{e9277e25-5aef-4484-8691-bfbd4cd436e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="anti">
+      <UniqueIdentifier>{f70be796-6faf-40a5-866a-9ede209ff0a9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\Lib\http-client-c\src\http-client-c.h">
+      <Filter>http-client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Lib\http-client-c\src\stringx.h">
+      <Filter>http-client</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Lib\http-client-c\src\urlparser.h">
+      <Filter>http-client</Filter>
+    </ClInclude>
+    <ClInclude Include="TwelveSky2Module.h" />
+    <ClInclude Include="anti\Utils.h">
+      <Filter>anti</Filter>
+    </ClInclude>
+    <ClInclude Include="anti\vmware.h">
+      <Filter>anti</Filter>
+    </ClInclude>
+    <ClInclude Include="anti\virtualbox.h">
+      <Filter>anti</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

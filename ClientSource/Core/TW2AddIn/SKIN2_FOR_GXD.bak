@@ -1,0 +1,1329 @@
+#include "H01_Platform.h"
+
+#ifndef KR
+#define addr_skin2_draw 0x0040CA40
+#endif
+
+BEGIN_NS
+
+#ifdef _USRDLL
+#define THISS SKIN2_FOR_GXD* This
+#define THISC SKIN2_FOR_GXD* This,
+#else
+#define THISS
+#define THISC
+#define This this
+#endif
+
+typedef struct ConstBuild {
+    const static int Skin2Size = sizeof(SKIN2_FOR_GXD);
+    const static int SkinVertex2Size = sizeof(SKINVERTEX2_FOR_GXD);
+    const static int Shadow2Size = sizeof(SKINSHADOWVERTEX2_FOR_GXD);
+    const static int TextureSize = sizeof(TEXTURE_FOR_GXD);
+} ConstBuild;
+
+void NSAPI SKIN2_FOR_GXD::Init( THISS )
+{
+    //CVOID_ARG0(SKIN2_FOR_GXD, Init, 0x0040B790, This);
+    This->mCheckValidState = 0;
+    This->mVertexNum = 0;
+    This->mVertexBuffer = 0;
+    This->mTrisNum = 0;
+    This->mIndexBuffer = 0;
+    This->mShadowVertexBuffer = 0;
+    This->mShadowIndexBuffer = 0;
+    This->mShadowEdgeBuffer = 0;
+    ZeroMemory(&This->mDiffuseMap, sizeof(This->mDiffuseMap));
+    ZeroMemory(&This->mNormalMap, sizeof(This->mNormalMap));
+    ZeroMemory(&This->mSpecularMap, sizeof(This->mSpecularMap));
+    This->mAnimationMap = 0;
+}
+
+void NSAPI SKIN2_FOR_GXD::Free( THISS )
+{
+//    CVOID_ARG0(SKIN2_FOR_GXD, Free, 0x0040B8D0, This);
+    
+    This->mCheckValidState = 0;
+    HEAP_FREE(This->mVertexNum);
+    SAFE_RELEASE_ARRAY_BUFFER(This->mVertexBuffer, This->mLODStepNum);
+
+    HEAP_FREE(This->mTrisNum);
+    SAFE_RELEASE_ARRAY_BUFFER(This->mIndexBuffer, This->mLODStepNum);
+
+    SAFE_FREE_HEAP_ARRAY_BUFFER(This->mShadowVertexBuffer, This->mLODStepNum);
+    SAFE_FREE_HEAP_ARRAY_BUFFER(This->mShadowIndexBuffer, This->mLODStepNum);
+    SAFE_FREE_HEAP_ARRAY_BUFFER(This->mShadowEdgeBuffer, This->mLODStepNum);
+
+    TEXTURE_FOR_GXD::Free( &This->mDiffuseMap );
+    TEXTURE_FOR_GXD::Free( &This->mNormalMap );
+    TEXTURE_FOR_GXD::Free( &This->mSpecularMap );
+    FREE_TEXTURE_ARRAY(This->mAnimationMap, This->mAnimationMapNum);
+}
+
+BOOL NSAPI SKIN2_FOR_GXD::Load( THISC HANDLE hFile )
+{
+    CRET_ARG1(BOOL, SKIN2_FOR_GXD, Load, 0x0040BC50, This, HANDLE, hFile);
+    return result;
+}
+
+BOOL NSAPI SKIN2_FOR_GXD::Load( THISC BYTE *tBuffer, int *tPos )
+{
+    //CRET_ARG2(BOOL, SKIN2_FOR_GXD, Load2, 0x0040C380, This, BYTE *, tBuffer, int *, tPos);
+
+    int i;
+    BOOL result = 0;
+
+    This->mCheckValidState = *(BOOL*)&tBuffer[*tPos]; *tPos += 4;
+    if (!This->mCheckValidState)
+        return 1;
+
+    memcpy(&This->mEffect, &tBuffer[*tPos], sizeof(SKINEFFECT2_FOR_GXD)); *tPos += sizeof(This->mEffect);
+    memcpy(&This->mSize, &tBuffer[*tPos], sizeof(SKINSIZE2_FOR_GXD)); *tPos += sizeof(This->mSize);
+    memcpy(This->mVertexBufferForBillboard, &tBuffer[*tPos], sizeof(This->mVertexBufferForBillboard)); *tPos += sizeof(This->mVertexBufferForBillboard);
+
+    This->mLODStepNum = *(int*)&tBuffer[*tPos]; *tPos += 4;
+    if (!This->mLODStepNum)
+        return 1;
+
+    #define RET_FAIL() SKIN2_FOR_GXD::Free(This); return FALSE;
+
+    SIZE_T lodSize = 4 * This->mLODStepNum;
+    This->mVertexNum = (int*)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mVertexNum)
+    {
+        RET_FAIL();
+    }
+    This->mVertexBuffer = (IDirect3DVertexBuffer9**)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mVertexBuffer)
+    {
+        RET_FAIL();
+    }
+    for (i = 0; i < This->mLODStepNum; ++i)
+        This->mVertexBuffer[i] = 0;
+
+    This->mTrisNum = (int*)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mTrisNum)
+    {
+        RET_FAIL();
+    }
+    This->mIndexBuffer = (IDirect3DIndexBuffer9**)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mIndexBuffer)
+    {
+        RET_FAIL();
+    }
+    for (i = 0; i < This->mLODStepNum; ++i)
+        This->mIndexBuffer[i] = 0;
+
+    This->mShadowVertexBuffer = (SKINSHADOWVERTEX2_FOR_GXD**)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mShadowVertexBuffer)
+    {
+        RET_FAIL();
+    }
+    for (i = 0; i < This->mLODStepNum; ++i)
+        This->mShadowVertexBuffer[i] = 0;
+
+    This->mShadowIndexBuffer = (WORD**)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mShadowIndexBuffer)
+    {
+        RET_FAIL();
+    }
+    for (i = 0; i < This->mLODStepNum; ++i)
+        This->mShadowIndexBuffer[i] = 0;
+
+    This->mShadowEdgeBuffer = (WORD**)HeapAlloc(GetProcessHeap(), 0, lodSize);
+    if (!This->mShadowEdgeBuffer)
+    {
+        RET_FAIL();
+    }
+    for (i = 0; i < This->mLODStepNum; ++i)
+        This->mShadowEdgeBuffer[i] = 0;
+
+    HRESULT hr;
+    int vtxSize;
+    int idxSize;
+    int shdSize;
+    for (i = 0; i < This->mLODStepNum; ++i)
+    {
+        This->mVertexNum[i] = *(int*)&tBuffer[*tPos]; *tPos += 4;
+        vtxSize = ConstBuild::SkinVertex2Size * This->mVertexNum[i];
+
+        void* vbuffer = NULL;
+        hr = mGXD[0].mGraphicDevice->CreateVertexBuffer(vtxSize, D3DUSAGE_WRITEONLY, 0, D3DPOOL_MANAGED, &This->mVertexBuffer[i], 0);
+        if(FAILED(hr))
+        {
+            RET_FAIL();
+        }
+        hr = This->mVertexBuffer[i]->Lock(0, 0, &vbuffer, 0);
+        if (FAILED(hr) || vbuffer == NULL)
+        {
+            RET_FAIL();
+        }
+        CopyMemory(vbuffer, &tBuffer[*tPos], vtxSize); *tPos += vtxSize;
+        This->mVertexBuffer[i]->Unlock();
+
+        This->mTrisNum[i] = *(int*)&tBuffer[*tPos]; *tPos += 4;
+        idxSize = 6 * This->mTrisNum[i];
+
+        void* ibuffer = NULL;
+        hr = mGXD[0].mGraphicDevice->CreateIndexBuffer(idxSize, D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, D3DPOOL_MANAGED, &This->mIndexBuffer[i], 0);
+        if (FAILED(hr))
+        {
+            RET_FAIL();
+        }
+        hr = This->mIndexBuffer[i]->Lock(0, 0, &ibuffer, 0);
+        if (FAILED(hr) || ibuffer == NULL)
+        {
+            RET_FAIL();
+        }
+        CopyMemory(ibuffer, &tBuffer[*tPos], idxSize); *tPos += idxSize;
+        This->mIndexBuffer[i]->Unlock();
+
+        shdSize = ConstBuild::Shadow2Size * This->mVertexNum[i];
+        This->mShadowVertexBuffer[i] = (SKINSHADOWVERTEX2_FOR_GXD*)HeapAlloc(GetProcessHeap(),0, shdSize);
+        if (!This->mShadowVertexBuffer[i])
+        {
+            RET_FAIL();
+        }
+        CopyMemory(This->mShadowVertexBuffer[i], &tBuffer[*tPos], shdSize); *tPos += shdSize;
+
+        This->mShadowIndexBuffer[i] = (WORD*)HeapAlloc(GetProcessHeap(), 0, idxSize);
+        if (!This->mShadowIndexBuffer[i])
+        {
+            RET_FAIL();
+        }
+        CopyMemory(This->mShadowIndexBuffer[i], &tBuffer[*tPos], idxSize); *tPos += idxSize;
+
+        This->mShadowEdgeBuffer[i] = (WORD*)HeapAlloc(GetProcessHeap(), 0, idxSize);
+        if (!This->mShadowEdgeBuffer[i])
+        {
+            RET_FAIL();
+        }
+        CopyMemory(This->mShadowEdgeBuffer[i], &tBuffer[*tPos], idxSize); *tPos += idxSize;
+    }
+    
+    if (!TEXTURE_FOR_GXD::Load2(&This->mDiffuseMap, tBuffer, tPos))
+    {
+        RET_FAIL();
+    }
+    if (!TEXTURE_FOR_GXD::Load2(&This->mNormalMap, tBuffer, tPos))
+    {
+        RET_FAIL();
+    }
+    if (mGXD[0].mNormalMapOptionValue == 0)
+    {
+        TEXTURE_FOR_GXD::Free(&This->mNormalMap);
+    }
+
+    if (!TEXTURE_FOR_GXD::Load2(&This->mSpecularMap, tBuffer, tPos))
+    {
+        RET_FAIL();
+    }
+    if (mGXD[0].mNormalMapOptionValue != 2)
+    {
+        TEXTURE_FOR_GXD::Free(&This->mSpecularMap);
+    }
+
+    This->mAnimationMapNum = *(int*)&tBuffer[*tPos]; *tPos += 4;
+    if (This->mAnimationMapNum > 0)
+    {
+        This->mAnimationMap = (TEXTURE_FOR_GXD*)HeapAlloc(GetProcessHeap(), 0, sizeof(TEXTURE_FOR_GXD) * This->mAnimationMapNum);
+        if (!This->mAnimationMap)
+        {
+            RET_FAIL();
+        }
+        for (i = 0; i < This->mAnimationMapNum; i++)
+        {
+            TEXTURE_FOR_GXD::Init(This->mAnimationMap);
+        }
+        for (i = 0; i < This->mAnimationMapNum; i++)
+        {
+            if (!TEXTURE_FOR_GXD::Load2(This->mAnimationMap, tBuffer, tPos))
+            {
+                RET_FAIL();
+            }
+        }
+    }
+
+    return 1;
+}
+
+#define USE_MY_DRAW
+#define USE_MY_DRAW2
+void SKIN2_FOR_GXD__Transform( SKIN2_FOR_GXD *This, int tTransformSort, float tCoord[3], D3DXMATRIX *tMatrix, float tResult[3] )
+{
+    if ( tTransformSort == 1 )
+    {
+        tResult[0] = tCoord[0] * tMatrix->_11 + tCoord[1] * tMatrix->_21 + tCoord[2] * tMatrix->_31 + tMatrix->_41;
+        tResult[1] = tCoord[0] * tMatrix->_12 + tCoord[1] * tMatrix->_22 + tCoord[2] * tMatrix->_32 + tMatrix->_42;
+        tResult[2] = tCoord[0] * tMatrix->_13 + tCoord[1] * tMatrix->_23 + tCoord[2] * tMatrix->_33 + tMatrix->_43;
+    }
+    else
+    {
+        tResult[0] = tCoord[0] * tMatrix->_11 + tCoord[1] * tMatrix->_21 + tCoord[2] * tMatrix->_31;
+        tResult[1] = tCoord[0] * tMatrix->_12 + tCoord[1] * tMatrix->_22 + tCoord[2] * tMatrix->_32;
+        tResult[2] = tCoord[0] * tMatrix->_13 + tCoord[1] * tMatrix->_23 + tCoord[2] * tMatrix->_33;
+    }
+}
+
+void NSAPI SKIN2_FOR_GXD::Draw( THISC int tDrawSort, MOTION2_FOR_GXD *tMotion, float tFrame, float tLODRatio, TEXTURE_FOR_GXD* tDiffuseMap, TEXTURE_FOR_GXD *tNormalMap, TEXTURE_FOR_GXD *tSpecularMap )
+{
+    #ifndef USE_MY_DRAW
+    CVOID_ARG7( SKIN2_FOR_GXD, Draw, addr_skin2_draw, This,
+        int, tDrawSort, MOTION2_FOR_GXD *, tMotion, float, tFrame, float, tLODRatio, 
+        TEXTURE_FOR_GXD *, tDiffuseMap, TEXTURE_FOR_GXD *, tNormalMap, TEXTURE_FOR_GXD *, tSpecularMap
+    );
+    #else
+
+    #ifndef USE_MY_DRAW2
+    float v12; // st7
+//    int v13; // edx
+    int tLODStep; // ebp
+//    int v19; // edi
+//    int* v20; // esi
+//    float v21; // ecx
+//    float v22; // st3
+//    float v23; // st3
+//    float v24; // st6
+//    float v25; // st7
+//    float v26; // st5
+//    float v27; // rtt
+//    float v28; // st6
+//    float v29; // st7
+//    float v30; // st6
+//    float v31; // rt0
+//    int v32; // edi
+//    int v33; // ebp
+//    BYTE v34[4]; // ecx
+//    float* v35; // eax
+//    float v36; // edx
+//    float v37; // st5
+//    float* v38; // esi
+//    float* v39; // edi
+//    float* v40; // ecx
+//    bool v41; // zf
+//    float v43; // st7
+//    float v44; // st6
+//    float v45; // st5
+//    float v46; // st4
+//    float v47; // st3
+    int pCurTrisNum; // edx
+//    int v55; // [esp+154h] [ebp-190h]
+    float pPostEffect; // [esp+158h] [ebp-18Ch]
+//    int v57; // [esp+158h] [ebp-18Ch]
+//    D3DXVECTOR3* v60; // [esp+160h] [ebp-184h]
+    int v61; // [esp+164h] [ebp-180h]
+//    int v62; // [esp+164h] [ebp-180h]
+    D3DXVECTOR3 dir_light; // [esp+168h] [ebp-17Ch]
+//    float v66; // [esp+174h] [ebp-170h]
+//    float v67; // [esp+178h] [ebp-16Ch]
+//    float v68; // [esp+17Ch] [ebp-168h]
+    D3DXVECTOR3 v69; // [esp+180h] [ebp-164h]
+    D3DCOLORVALUE amb_light; // [esp+18Ch] [ebp-158h]
+    D3DCOLORVALUE dif_light; // [esp+19Ch] [ebp-148h]
+
+//    float v80; // [esp+1ACh] [ebp-138h]
+//    float v81; // [esp+1B0h] [ebp-134h]
+//    float v82; // [esp+1B4h] [ebp-130h]
+//    float v83; // [esp+1B8h] [ebp-12Ch]
+//    float v84[3]; // [esp+1BCh] [ebp-128h]
+
+    D3DXMATRIX v87; // [esp+1C8h] [ebp-11Ch]
+
+
+    D3DXVECTOR3 v102; // [esp+220h] [ebp-C4h]
+    D3DXMATRIX v106; // [esp+260h] [ebp-84h]
+    D3DXMATRIX v107; // [esp+278h] [ebp-6Ch]
+
+    TEXTURE_FOR_GXD* txDiffuse;
+    TEXTURE_FOR_GXD* txNormal;
+    TEXTURE_FOR_GXD* txSpecular;
+
+    if ( This->mCheckValidState )
+    {
+        v61 = (int)tFrame;
+        D3DXMATRIX* pMotionMatrix = &tMotion->mKeyMatrix[v61 * tMotion->mBoneNum];
+        int pBoneNum = tMotion->mBoneNum;
+        LARGE_INTEGER* li = &mGXD[0].mHighResolutionTicks;
+        QueryPerformanceCounter( li );
+        mGXD[0].mTicksForTime2 = (double)li->QuadPart;
+        pPostEffect = float( (mGXD[0].mTicksForTime2 - mGXD[0].mTicksForTime1) / mGXD[0].mTicksForRange );
+        if ( tDiffuseMap )
+        {
+            txNormal = tNormalMap;
+            txSpecular = tSpecularMap;
+            txDiffuse = tDiffuseMap;
+        }
+        else
+        {
+            txDiffuse = &This->mDiffuseMap;
+            txNormal = &This->mNormalMap;
+            txSpecular = &This->mSpecularMap;
+        }
+        v12 = 0.01f;
+        if ( This->mEffect.mAnimationMapInfo[0] == 1 )
+        {
+            txNormal = 0;
+            txSpecular = 0;
+            txDiffuse = &This->mAnimationMap[( (This->mEffect.mAnimationMapInfo[1] * int(pPostEffect * v12)) % This->mAnimationMapNum )];
+        }
+        if ( tDrawSort == 1 )
+        {
+            if ( txDiffuse->mAlphaModeCase == 2 )
+                return;
+        }
+        else
+        {
+            if ( txDiffuse->mAlphaModeCase != 2 )
+                return;
+        }
+        if ( tLODRatio >= 1.0f )
+        {
+            pCurTrisNum = This->mTrisNum[0];
+        }
+        else
+        {
+            pCurTrisNum = (int)(tLODRatio * (This->mTrisNum[0] - 1)) + 1;
+            if ( pCurTrisNum < This->mTrisNum[This->mLODStepNum - 1] )
+                pCurTrisNum = This->mTrisNum[This->mLODStepNum - 1];
+        }
+        tLODStep = 0;
+        if ( This->mLODStepNum > 0 )
+        {
+            for ( tLODStep = 0; tLODStep < This->mLODStepNum && pCurTrisNum < This->mTrisNum[tLODStep]; tLODStep++ )
+            {
+                //if( pCurTrisNum >= This->mTrisNum[tLODStep] ) break;
+            }
+        }
+        if ( tLODStep != This->mLODStepNum )
+        {
+            if ( txDiffuse->mAlphaModeCase == 1 )
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHATESTENABLE, 1 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAFUNC, 5 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAREF, 128 );
+            }
+            else if( txDiffuse->mAlphaModeCase == 2 )
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ZWRITEENABLE, 0 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, 1 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_SRCBLEND, 5 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_DESTBLEND, 6 );
+            }
+            //if ( This->mEffect.mRadiationInfo[0] == 1 )
+            //{
+            //    v19 = 0;
+            //    v20 = &This->mEffect.mRadiationInfo[2];
+            //    v80 = This->mEffect.mRadiationInfo[1] * v56 * v12;
+            //    for( v19 = 0; v19 < 3; v19++ )
+            //    {
+            //        v21 = (float)v20[v19];
+            //        float v69y = (float)v20[v19+4];
+            //        float v69x = v69y - v21;
+            //        v81 = (v69y - v21) * v12;
+            //        v22 = v81;
+            //        if (v81 <= 0.0f)
+            //        {
+            //            v23 = v21 * v12;
+            //        }
+            //        else
+            //        {
+            //            v82 = v80 / v22;
+            //            v69x = v82;
+            //            v83 = v22 * (v82 - v69.x);
+            //            if ( (int)v69x % 2 )
+            //                v23 = v69y * v12 - v83;
+            //            else
+            //                v23 = v21 * v12 + v83;
+            //        }
+            //        v84[v19] = v23;
+            //    }
+            //    amb_light.r = v84[0];
+            //    amb_light.g = v84[1];
+            //    amb_light.b = v84[2];
+            //    dif_light.r = 0.0f;
+            //    dif_light.g = 0.0f;
+            //    dif_light.b = 0.0f;
+            //}
+            //else if ( This->mEffect.mBillboardInfo[0] == 1 )
+            //{
+            //    amb_light.r = mGXD[0].mLight.Diffuse.r * 0.5f + mGXD[0].mLight.Ambient.r;
+            //    amb_light.g = mGXD[0].mLight.Diffuse.g * 0.5f + mGXD[0].mLight.Ambient.g;
+            //    amb_light.b = mGXD[0].mLight.Diffuse.b * 0.5f + mGXD[0].mLight.Ambient.b;
+            //    dif_light.r = 0.0f;
+            //    dif_light.g = 0.0f;
+            //    dif_light.b = 0.0f;
+            //}
+            //else
+            //{
+            //    amb_light.r = mGXD[0].mLight.Ambient.r;
+            //    amb_light.g = mGXD[0].mLight.Ambient.g;
+            //    amb_light.b = mGXD[0].mLight.Ambient.b;
+            //    dif_light.r = mGXD[0].mLight.Diffuse.r;
+            //    dif_light.g = mGXD[0].mLight.Diffuse.g;
+            //    dif_light.b = mGXD[0].mLight.Diffuse.b;
+            //}
+            //amb_light.a = 1.0f;
+            //dif_light.a = 1.0f;
+            //v24 = 0.0f;
+            //v25 = 0.5f;
+            if ( This->mEffect.mRadiationInfo[0] == 1 )
+            {
+                float f38 = pPostEffect;
+                float f49 = This->mEffect.mRadiationInfo[1] * f38 * v12;
+                float f53[3];
+                for ( int i = 0; i < 3; i++ )
+                {
+                    float v50 = float(This->mEffect.mRadiationInfo[i + 6] - This->mEffect.mRadiationInfo[i + 2]) * v12;
+                    if ( v50 <= 0.0f )
+                    {
+                        f53[i] = (float)This->mEffect.mRadiationInfo[i + 2] * v12;
+                    }
+                    else
+                    {
+                        float v51 = f49 / v50;
+                        float v52 = (v51 - v51) * v50;
+                        if ( (int)v51 % 2 )
+                            f53[i] = (float)This->mEffect.mRadiationInfo[i + 6] * v12 - v52;
+                        else
+                            f53[i] = (float)This->mEffect.mRadiationInfo[i + 2] * v12 + v52;
+                    }
+                }
+                amb_light.r = f53[0];
+                amb_light.g = f53[1];
+                amb_light.b = f53[2];
+                dif_light.r = 0.0f;
+                dif_light.g = 0.0f;
+                dif_light.b = 0.0f;
+            }
+            else
+            {
+                if ( This->mEffect.mBillboardInfo[0] == 1 )
+                {
+                    amb_light.r = mGXD[0].mLight.Diffuse.r * 0.5f + mGXD[0].mLight.Ambient.r;
+                    amb_light.g = mGXD[0].mLight.Diffuse.g * 0.5f + mGXD[0].mLight.Ambient.g;
+                    amb_light.b = mGXD[0].mLight.Diffuse.b * 0.5f + mGXD[0].mLight.Ambient.b;
+                    dif_light.r = 0.0f;
+                    dif_light.g = 0.0f;
+                    dif_light.b = 0.0f;
+                }
+                else
+                {
+                    amb_light.r = mGXD[0].mLight.Ambient.r;
+                    amb_light.g = mGXD[0].mLight.Ambient.g;
+                    amb_light.b = mGXD[0].mLight.Ambient.b;
+                    dif_light.r = mGXD[0].mLight.Diffuse.r;
+                    dif_light.g = mGXD[0].mLight.Diffuse.g;
+                    dif_light.b = mGXD[0].mLight.Diffuse.b;
+                }
+            }
+            amb_light.a = 1.0f;
+            dif_light.a = 1.0f;
+            if ( This->mEffect.mBillboardInfo[0] == 1 )
+            {
+                D3DXVECTOR3* f58;
+                float f27 = 0.0f, f28 = 0.0f;
+                //v26 = This->mSize.mBoxSize[0];
+                //if ( This->mEffect.mBillboardInfo[1] == 1 )
+                //{
+                //    f58 = mGXD[0].mBillboardVertexInfoForAll;
+                //    v60 = mGXD[0].mBillboardVertexInfoForAll;
+                //    v27 = v24;
+                //    v28 = v25 * v26;
+                //    v29 = v27;
+                //    v69.y = v28;
+                //    v30 = v69.y;
+                //    f27 = This->mSize.mBoxSize[0] * 0.5f;
+                //    f28 = This->mSize.mBoxSize[0] * 0.5f;
+                //}
+                //else
+                //{
+                //    f58 = mGXD[0].mBillboardVertexInfoForY;
+                //    v60 = mGXD[0].mBillboardVertexInfoForY;
+                //    v69.y = v26 * v25;
+                //    v31 = v24;
+                //    v30 = v25 * This->mSize.mBoxSize[1];
+                //    v29 = v31;
+                //    f27 = This->mSize.mBoxSize[1] * 0.5f;
+                //    f28 = This->mSize.mBoxSize[1] * 0.5f;
+                //}
+                if ( This->mEffect.mBillboardInfo[1] == 1 )
+                {
+                    f58 = mGXD[0].mBillboardVertexInfoForAll;
+                    f27 = This->mSize.mBoxSize[0] * 0.5f;
+                    f28 = This->mSize.mBoxSize[0] * 0.5f;
+                }
+                else
+                {
+                    f58 = mGXD[0].mBillboardVertexInfoForY;
+                    f27 = This->mSize.mBoxSize[0] * 0.5f;
+                    f28 = This->mSize.mBoxSize[1] * 0.5f;
+                }
+                D3DXMATRIX* f44 = pMotionMatrix;
+                float f29 = 0.0f;
+                float f30 = 0.0f;
+                float f31 = 0.0f;
+                for ( int i = 0; i < 4; i++ )
+                {
+                    float f45 = This->mVertexBufferForBillboard[i].mW[0];
+                    float f46 = This->mVertexBufferForBillboard[i].mW[1];
+                    float f47 = This->mVertexBufferForBillboard[i].mW[2];
+                    float f48 = 1.0f - f45 - f46 - f47;
+                    float f22[3], f23[3], f24[3], f25[3];
+                    BYTE f39[4];
+                    memcpy( f39, &This->mVertexBufferForBillboard[i].mB, sizeof(f39) );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[0]], f22 );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[1]], f23 );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[2]], f24 );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[3]], f25 );
+                    f29 = f22[0] * f45 + f23[0] * f46 + f24[0] * f47 + f25[0] * f48 + f29;
+                    f30 = f22[1] * f45 + f23[1] * f46 + f24[1] * f47 + f25[1] * f48 + f30;
+                    f31 = f22[2] * f45 + f23[2] * f46 + f24[2] * f47 + f25[2] * f48 + f31;
+                }
+                f29 = f29 * 0.25f;
+                f30 = f30 * 0.25f;
+                f31 = f31 * 0.25f;
+                This->mVertexBufferForBillboard[0].mV[0] = f29 - f58->x * f27 - f58[1].x * f28;
+                This->mVertexBufferForBillboard[0].mV[1] = f30 - f58->y * f27 - f58[1].y * f28;
+                This->mVertexBufferForBillboard[0].mV[2] = f31 - f58->z * f27 - f58[1].z * f28;
+                This->mVertexBufferForBillboard[1].mV[0] = f29 - f58->x * f27 + f58[1].x * f28;
+                This->mVertexBufferForBillboard[1].mV[1] = f30 - f58->y * f27 + f58[1].y * f28;
+                This->mVertexBufferForBillboard[1].mV[2] = f31 - f58->z * f27 + f58[1].z * f28;
+                This->mVertexBufferForBillboard[2].mV[0] = f58->x * f27 + f29 - f58[1].x * f28;
+                This->mVertexBufferForBillboard[2].mV[1] = f58->y * f27 + f30 - f58[1].y * f28;
+                This->mVertexBufferForBillboard[2].mV[2] = f58->z * f27 + f31 - f58[1].z * f28;
+                This->mVertexBufferForBillboard[3].mV[0] = f58->x * f27 + f29 + f58[1].x * f28;
+                This->mVertexBufferForBillboard[3].mV[1] = f58->y * f27 + f30 + f58[1].y * f28;
+                This->mVertexBufferForBillboard[3].mV[2] = f58->z * f27 + f31 + f58[1].z * f28;
+
+
+//                v69.z = v30;
+//                v32 = v61 * tMotion->mBoneNum;
+//                v66 = v29;
+//                v67 = v29;
+//                v68 = v29;
+//                v62 = v32;
+//                v55 = (int)tMotion->mKeyMatrix;
+//                v33 = ((DWORD)This) + 88;//&This->mVertexBufferForBillboard[0].mW[1];
+//                v57 = 4;
+//                while (1)
+//                {
+//                    DWORD v344 = *(DWORD*)(v33 + 12);
+//                    memcpy( v34, &v344, 4 );
+//                    v80 = *(float*)(v33 - 4);
+//                    v81 = *(float*)v33;
+//                    v82 = *(float*)(v33 + 4);
+//                    v35 = (float*)(v55 + ((v32 + v34[0]) << 6));
+//                    v87[12] = *(float*)(v33 - 16);
+//                    v36 = *(float*)(v33 - 12);
+//                    v83 = 1.0 - v80 - v81 - v82;
+//                    v87[13] = v36;
+//                    v37 = v35[4];
+//                    v87[13] = *(float*)(v33 - 8);
+//                    v38 = (float*)(v55 + ((v32 + v34[1]) << 6));
+//                    v39 = (float*)(v55 + ((v62 + v34[2]) << 6));
+//                    v40 = (float*)(v55 + ((v62 + v34[3]) << 6));
+//                    /*
+//                    if ( tTransformSort == 1 )
+//                    {
+//                        tResult[0] = tCoord[0] * tMatrix->_11 + tCoord[1] * tMatrix->_21 + tCoord[2] * tMatrix->_31 + tMatrix->_41;
+//                        tResult[1] = tCoord[0] * tMatrix->_12 + tCoord[1] * tMatrix->_22 + tCoord[2] * tMatrix->_32 + tMatrix->_42;
+//                        tResult[2] = tCoord[0] * tMatrix->_13 + tCoord[1] * tMatrix->_23 + tCoord[2] * tMatrix->_33 + tMatrix->_43;
+//                    }
+//                    else
+//                    {
+//                        tResult[0] = tCoord[0] * tMatrix->_11 + tCoord[1] * tMatrix->_21 + tCoord[2] * tMatrix->_31;
+//                        tResult[1] = tCoord[0] * tMatrix->_12 + tCoord[1] * tMatrix->_22 + tCoord[2] * tMatrix->_32;
+//                        tResult[2] = tCoord[0] * tMatrix->_13 + tCoord[1] * tMatrix->_23 + tCoord[2] * tMatrix->_33;
+//                    }
+//                    */
+//                    v87[0] = v35[8] * v87[13] + *v35 * v87[12] + v37 * v36 + v35[12];
+//                    v87[1] = v35[5] * v36 + v35[1] * v87[12] + v35[9] * v87[13] + v35[13];
+//                    v87[2] = v35[6] * v36 + v35[2] * v87[12] + v35[10] * v87[13] + v35[14];
+//                    v87[3] = v38[4] * v36 + *v38 * v87[12] + v38[8] * v87[13] + v38[12];
+//                    v87[4] = v38[5] * v36 + v38[1] * v87[12] + v38[9] * v87[13] + v38[13];
+//                    v87[5] = v38[6] * v36 + v38[2] * v87[12] + v38[10] * v87[13] + v38[14];
+//                    v87[6] = v39[4] * v36 + v87[12] * *v39 + v39[8] * v87[13] + v39[12];
+//                    v87[7] = v39[5] * v36 + v39[1] * v87[12] + v39[9] * v87[13] + v39[13];
+//                    v87[8] = v39[6] * v36 + v39[2] * v87[12] + v39[10] * v87[13] + v39[14];
+//                    v87[9] = v40[4] * v36 + *v40 * v87[12] + v40[8] * v87[13] + v40[12];
+//                    v87[10] = v40[5] * v36 + v40[1] * v87[12] + v40[9] * v87[13] + v40[13];
+//                    v33 += 76;
+//                    //v33 += 19;
+//                    v41 = v57-- == 1;
+//                    v87[11] = v87[12] * v40[2] + v36 * v40[6] + v87[13] * v40[10] + v40[14];
+//                    v66 = v87[9] * v83 + v87[6] * v82 + v87[3] * v81 + v87[0] * v80 + v66;
+//                    v67 = v87[4] * v81 + v87[1] * v80 + v87[7] * v82 + v87[10] * v83 + v67;
+//                    v68 = v80 * v87[2] + v81 * v87[5] + v82 * v87[8] + v83 * v87[11] + v68;
+//                    if (v41)
+//                        break;
+//                    v32 = v62;
+//                }
+//                v66 = v66 * 0.25f;
+//                v67 = v67 * 0.25f;
+//                v68 = 0.25f * v68;
+//                v43 = v66;
+//                v44 = v69.y;
+//                v45 = v69.z;
+//                v46 = v67;
+//                v47 = v68;
+//                //int a2 = (DWORD)This;
+                //struct ss {
+                //    BOOL mCheckValidState;//0
+                //
+                //    int mAnimationMapInfo[2];//4,8
+                //    int mRadiationInfo[10];//12,16,20,24,28,32,36,40,44,48
+                //    int mBillboardInfo[2];//52,56
+                //    float mBoxSize[3];//60,64,68
+                //
+                //    //0
+                //    float mV[3];//0=72, 1=76, 2=80
+                //    float mW[4];//0=84, 1=88, 2=92, 3=96
+                //    DWORD mB;//100
+                //    float mN1[3];//0=104, 1=108, 2=112
+                //    float mN2[3];//0=116, 1=120, 2=124
+                //    float mN3[3];//0=128, 1=132, 2=136
+                //    float mT[2];//0=140, 1=144
+                //    //1
+                //    float mV[3];//0=148, 1=152, 2=156
+                //    float mW[4];//0=160, 1=164, 2=168, 3=172
+                //    DWORD mB;//176
+                //    float mN1[3];//0=180, 1=184, 2=188
+                //    float mN2[3];//0=192, 1=196, 2=200
+                //    float mN3[3];//0=204, 1=208, 2=212
+                //    float mT[2];//0=216, 1=220
+                //    //2
+                //    float mV[3];//0=224, 1=228, 2=232
+                //    float mW[4];//0=236, 1=240, 2=244, 3=248
+                //    DWORD mB;//252
+                //    float mN1[3];//0=256, 1=260, 2=264
+                //    float mN2[3];//0=268, 1=272, 2=276
+                //    float mN3[3];//0=280, 1=284, 2=288
+                //    float mT[2];//0=292, 1=296
+                //    //3
+                //    float mV[3];//0=300, 1=304, 2=308
+                //    float mW[4];//0=312, 1=316, 2=320, 3=324
+                //    DWORD mB;//328
+                //    float mN1[3];//0=332, 1=336, 2=340
+                //    float mN2[3];//0=344, 1=348, 2=352
+                //    float mN3[3];//0=356, 1=360, 2=364
+                //    float mT[2];//0=368, 1=372
+                //};
+                //struct s2 {
+                //    BOOL mCheckValidState;
+                //    SKINEFFECT2_FOR_GXD mEffect;
+                //    SKINSIZE2_FOR_GXD mSize;
+                //    SKINVERTEX2_FOR_GXD mVertexBufferForBillboard[4];
+                //
+                //    //0
+                //    float mV[3];//0=376, 1=380, 2=384
+                //    float mW[4];//0=388, 1=392, 2=396, 3=400
+                //    DWORD mB;//404
+                //    float mN1[3];//0=408, 1=412, 2=416
+                //    float mN2[3];//0=420, 1=424, 2=428
+                //    float mN3[3];//0=432, 1=436, 2=440
+                //    float mT[2]; //0=444, 1=448
+                //
+                //    //1
+                //    float mV[3];//0=452, 1=456, 2=460
+                //    float mW[4];//0=464, 1=468, 2=472, 3=476
+                //    DWORD mB;//480
+                //    float mN1[3];//0=484, 1=488, 2=492
+                //    float mN2[3];//0=496, 1=500, 2=504
+                //    float mN3[3];//0=508, 1=512, 2=516
+                //    float mT[2]; //0=520, 1=524
+                //
+                //    //2
+                //    float mV[3];//0=528, 1=532, 2=536
+                //    float mW[4];//0=540, 1=544, 2=548, 3=552
+                //    DWORD mB;//556
+                //    float mN1[3];//0=560, 1=564, 2=568
+                //    float mN2[3];//0=572, 1=576, 2=580
+                //    float mN3[3];//0=584, 1=588, 2=592
+                //    float mT[2]; //0=596, 1=600
+                //
+                //    //3
+                //    float mV[3];//0=604, 1=608, 2=612
+                //    float mW[4];//0=616, 1=620, 2=624, 3=628
+                //    DWORD mB;//632
+                //    float mN1[3];//0=636, 1=640, 2=644
+                //    float mN2[3];//0=648, 1=652, 2=656
+                //    float mN3[3];//0=660, 1=664, 2=668
+                //    float mT[2]; //0=672, 1=676
+                //};
+//                This->mVertexBillboardForUse[0].mV[0] = v66 - v60[0].x * v69.y - v60[1].x * v69.z;
+//                This->mVertexBillboardForUse[0].mV[1] = v67 - v60[0].y * v44 - v60[1].y * v45;
+//                This->mVertexBillboardForUse[0].mV[2] = v68 - v44 * v60[0].z - v60[1].z * v45;
+//                This->mVertexBillboardForUse[0].mT[0] = This->mVertexBufferForBillboard[0].mT[0];
+//                This->mVertexBillboardForUse[0].mT[1] = This->mVertexBufferForBillboard[0].mT[1];
+//                This->mVertexBillboardForUse[1].mV[0] = v43 - v60[0].x * v44 + v60[1].x * v45;
+//                This->mVertexBillboardForUse[1].mV[1] = v46 - v60[0].y * v44 + v60[1].y * v45;
+//                This->mVertexBillboardForUse[1].mV[2] = v47 - v44 * v60[0].z + v60[1].z * v45;
+//                This->mVertexBillboardForUse[1].mT[0] = This->mVertexBufferForBillboard[1].mT[0];
+//                This->mVertexBillboardForUse[1].mT[1] = This->mVertexBufferForBillboard[1].mT[1];
+//                This->mVertexBillboardForUse[2].mV[0] = v60[0].x * v44 + v43 - v60[1].x * v45;
+//                This->mVertexBillboardForUse[2].mV[1] = v60[0].y * v44 + v46 - v60[1].y * v45;
+//                This->mVertexBillboardForUse[2].mV[2] = v44 * v60[0].z + v47 - v60[1].z * v45;
+//                This->mVertexBillboardForUse[2].mT[0] = This->mVertexBufferForBillboard[2].mT[0];
+//                This->mVertexBillboardForUse[2].mT[1] = This->mVertexBufferForBillboard[2].mT[1];
+//                This->mVertexBillboardForUse[3].mV[0] = v43 + v60[0].x * v44 + v60[1].x * v45;
+//                This->mVertexBillboardForUse[3].mV[1] = v46 + v60[0].y * v44 + v60[1].y * v45;
+//                This->mVertexBillboardForUse[3].mV[2] = v47 + v44 * v60[0].z + v45 * v60[1].z;
+//                This->mVertexBillboardForUse[3].mT[0] = This->mVertexBufferForBillboard[3].mT[0];
+//                This->mVertexBillboardForUse[3].mT[1] = This->mVertexBufferForBillboard[3].mT[1];
+
+                if ( mGXD[0].mPresentShaderProgramNumber != 1 )
+                {
+                    mGXD[0].mPresentShaderProgramNumber = 1;
+                    mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mAmbient1_VS_Shader );
+                    mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mAmbient1_PS_Shader );
+                }
+                D3DXMatrixMultiply( (D3DXMATRIX*)&v87, &mGXD[0].mViewMatrix, &mGXD[0].mPerspectiveMatrix );
+                mGXD[0].mAmbient1_VS_ConstantTable->SetMatrix( mGXD[0].mGraphicDevice, mGXD[0].mAmbient1_VS_WorldViewProjMatrix, (const D3DXMATRIX*)&v87 );
+                mGXD[0].mAmbient1_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient1_VS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mAmbient1_PS_Texture0_DESC.RegisterIndex, (IDirect3DBaseTexture9*)txDiffuse->mTexture );
+                mGXD[0].mGraphicDevice->SetVertexDeclaration( mGXD[0].mDECLForSKIN2 );
+                mGXD[0].mGraphicDevice->DrawPrimitiveUP( D3DPT_TRIANGLESTRIP, 2, (const void*)This->mVertexBillboardForUse, sizeof(SKINVERTEX2_FOR_GXD) );
+                mGXD[0].mDRAW_POLYGON_NUM += 2;
+                goto LABEL_70;
+            }
+            if ( !mGXD[0].mNormalMapOptionValue )
+                goto LABEL_51;
+            if ( mGXD[0].mNormalMapOptionValue == 1 )
+            {
+                if ( tLODStep || !txNormal || !txNormal->mTexture )
+                    goto LABEL_51;
+            }
+            else
+            {
+                if ( tLODStep )
+                {
+                LABEL_51:
+                    if ( mGXD[0].mPresentShaderProgramNumber != 2 )
+                    {
+                        mGXD[0].mPresentShaderProgramNumber = 2;
+                        mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mAmbient2_VS_Shader );
+                        mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mAmbient2_PS_Shader );
+                    }
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&v87, &mGXD[0].mWorldMatrix, &mGXD[0].mViewMatrix );
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&v87, (D3DXMATRIX*)&v87, &mGXD[0].mPerspectiveMatrix );
+                    D3DXMatrixInverse( (D3DXMATRIX*)&v106, 0, &mGXD[0].mWorldMatrix );
+                    dir_light.x = mGXD[0].mLight.Direction.x - 1.0f;
+                    dir_light.y = mGXD[0].mLight.Direction.y - 1.0f;
+                    dir_light.z = mGXD[0].mLight.Direction.z - 1.0f;
+                    D3DXVec3TransformNormal( (D3DXVECTOR3*)&dir_light, (const D3DXVECTOR3*)&dir_light, (const D3DXMATRIX*)&v106 );
+                    D3DXVec3Normalize( (D3DXVECTOR3*)&dir_light, (const D3DXVECTOR3*)&dir_light );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetMatrixArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_KeyMatrix, (const D3DXMATRIX*)pMotionMatrix, pBoneNum );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetMatrix( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_WorldViewProjMatrix, (const D3DXMATRIX*)&v87 );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_LightDirection, (const FLOAT*)&dir_light, 3 );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_LightDiffuse, (const FLOAT*)&dif_light, 3 );
+                    mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mAmbient2_PS_Texture0_DESC.RegisterIndex, txDiffuse->mTexture );
+                    mGXD[0].mGraphicDevice->SetStreamSource( 0, This->mVertexBuffer[tLODStep], 0, sizeof(SKINVERTEX2_FOR_GXD) );
+                    mGXD[0].mGraphicDevice->SetIndices( This->mIndexBuffer[tLODStep] );
+                    mGXD[0].mGraphicDevice->SetVertexDeclaration( mGXD[0].mDECLForSKIN2 );
+                    mGXD[0].mGraphicDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, This->mVertexNum[tLODStep], 0, This->mTrisNum[tLODStep] );
+                    pCurTrisNum = This->mTrisNum[tLODStep];
+                    goto LABEL_69;
+                }
+                if ( txNormal && txNormal->mTexture )
+                {
+                }
+                else
+                {
+                    if ( !txSpecular || !txSpecular->mTexture )
+                        goto LABEL_51;
+                }
+                if ( !txNormal || !txNormal->mTexture || txSpecular && txSpecular->mTexture )
+                {
+                    if ( mGXD[0].mPresentShaderProgramNumber != 4 )
+                    {
+                        mGXD[0].mPresentShaderProgramNumber = 4;
+                        mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mNormal2_VS_Shader );
+                        mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mNormal2_PS_Shader );
+                    }
+                    D3DXMatrixMultiply( &v87, &mGXD[0].mWorldMatrix, &mGXD[0].mViewMatrix );
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&v87, (const D3DXMATRIX*)&v87, &mGXD[0].mPerspectiveMatrix );
+                    D3DXMatrixInverse( &v107, 0, &mGXD[0].mWorldMatrix );
+                    v69.x = mGXD[0].mLight.Direction.x * -1.0f;
+                    v69.y = mGXD[0].mLight.Direction.y * -1.0f;
+                    v69.z = mGXD[0].mLight.Direction.z * -1.0f;
+                    D3DXVec3TransformNormal( (D3DXVECTOR3*)&v69, (D3DXVECTOR3*)&v69, &v107 );
+                    D3DXVec3Normalize( &v69, &v69 );
+                    v102 = mGXD[0].mCameraEye;
+                    D3DXVec3TransformCoord( (D3DXVECTOR3*)&v102, (const D3DXVECTOR3*)&v102, &v107 );
+
+                    mGXD[0].mNormal2_VS_ConstantTable->SetMatrixArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_KeyMatrix, (const D3DXMATRIX*)pMotionMatrix, pBoneNum );
+                    mGXD[0].mNormal2_VS_ConstantTable->SetMatrix( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_WorldViewProjMatrix, &v87 );
+                    mGXD[0].mNormal2_VS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_LightDirection, (const FLOAT*)&v69, 3 );
+                    mGXD[0].mNormal2_VS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_CameraEye, (const FLOAT*)&v102, 3 );
+                    mGXD[0].mGraphicDevice->SetTexture( TW2AddIn::mGXD[0].mNormal2_PS_Texture0_DESC.RegisterIndex, (IDirect3DTexture9*)txDiffuse->mTexture );
+                    mGXD[0].mGraphicDevice->SetTexture( TW2AddIn::mGXD[0].mNormal2_PS_Texture1_DESC.RegisterIndex, (IDirect3DTexture9*)txNormal->mTexture );
+                    mGXD[0].mGraphicDevice->SetTexture( TW2AddIn::mGXD[0].mNormal2_PS_Texture2_DESC.RegisterIndex, (IDirect3DTexture9*)txSpecular->mTexture );
+                    mGXD[0].mNormal2_PS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_PS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                    mGXD[0].mNormal2_PS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_PS_LightDiffuse, (const FLOAT*)&dif_light, 3 );
+                    mGXD[0].mGraphicDevice->SetStreamSource( 0, (IDirect3DVertexBuffer9*)This->mVertexBuffer[0], 0, sizeof(SKINVERTEX2_FOR_GXD) );
+                    mGXD[0].mGraphicDevice->SetIndices( This->mIndexBuffer[0] );
+                    mGXD[0].mGraphicDevice->SetVertexDeclaration( mGXD[0].mDECLForSKIN2 );
+                    mGXD[0].mGraphicDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, This->mVertexNum[0], 0, This->mTrisNum[0] );
+                    goto LABEL_68;
+                }
+            }
+            if ( mGXD[0].mPresentShaderProgramNumber != 3 )
+            {
+                mGXD[0].mPresentShaderProgramNumber = 3;
+                mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mNormal1_VS_Shader );
+                mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mNormal1_PS_Shader );
+            }
+
+            D3DXMatrixMultiply( &v87, &mGXD[0].mWorldMatrix, &mGXD[0].mViewMatrix );
+            D3DXMatrixMultiply( (D3DXMATRIX*)&v87, &v87, &mGXD[0].mPerspectiveMatrix );
+            D3DXMatrixInverse( &v107, 0, &mGXD[0].mWorldMatrix );
+            v69.x = mGXD[0].mLight.Direction.x * -1.0f;
+            v69.y = mGXD[0].mLight.Direction.y * -1.0f;
+            v69.z = -1.0f * mGXD[0].mLight.Direction.z;
+            D3DXVec3TransformNormal( &v69, &v69, &v107 );
+            D3DXVec3Normalize( &v69, &v69 );
+
+            mGXD[0].mNormal1_VS_ConstantTable->SetMatrixArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal1_VS_KeyMatrix, (const D3DXMATRIX*)pMotionMatrix, pBoneNum );
+            mGXD[0].mNormal1_VS_ConstantTable->SetMatrix( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_VS_WorldViewProjMatrix, &v87 );
+            mGXD[0].mNormal1_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_VS_LightDirection, (const FLOAT*)&v69, 3 );
+            mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mNormal1_PS_Texture0_DESC.RegisterIndex, (IDirect3DTexture9*)txDiffuse->mTexture );
+            mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mNormal1_PS_Texture1_DESC.RegisterIndex, (IDirect3DTexture9*)txNormal->mTexture );
+            mGXD[0].mNormal1_PS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_PS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+            mGXD[0].mNormal1_PS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_PS_LightDiffuse, (const FLOAT*)&dif_light, 3 );
+            mGXD[0].mGraphicDevice->SetStreamSource( 0, (IDirect3DVertexBuffer9*)This->mVertexBuffer[0], 0, sizeof(SKINVERTEX2_FOR_GXD) );
+            mGXD[0].mGraphicDevice->SetIndices( (IDirect3DIndexBuffer9*)This->mIndexBuffer[0] );
+            mGXD[0].mGraphicDevice->SetVertexDeclaration( TW2AddIn::mGXD[0].mDECLForSKIN2 );
+            mGXD[0].mGraphicDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, This->mVertexNum[0], 0, This->mTrisNum[0] );
+        LABEL_68:
+            pCurTrisNum = This->mTrisNum[0];
+        LABEL_69:
+            mGXD[0].mDRAW_POLYGON_NUM += pCurTrisNum;
+        LABEL_70:
+            if ( txDiffuse->mAlphaModeCase == 1)
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAFUNC, 8 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHATESTENABLE, 0 );
+            }
+            else if ( txDiffuse->mAlphaModeCase == 2 )
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_DESTBLEND, 1 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_SRCBLEND, 2 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, 0 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ZWRITEENABLE, 1 );
+            }
+        }
+    }
+    #else
+    float v12;
+    int tLODStep;
+    int pCurTrisNum;
+    float pPostEffect;
+    D3DXVECTOR3 dir_light;
+    D3DCOLORVALUE amb_light;
+    D3DCOLORVALUE dif_light;
+
+    //WorldViewProj
+    D3DXMATRIX wvp;
+
+
+    D3DXVECTOR3 camEye;
+    D3DXMATRIX worldMatrix;
+
+    TEXTURE_FOR_GXD* txDiffuse;
+    TEXTURE_FOR_GXD* txNormal;
+    TEXTURE_FOR_GXD* txSpecular;
+
+    if ( This->mCheckValidState )
+    {
+        D3DXMATRIX* pMotionMatrix = &tMotion->mKeyMatrix[(int)tFrame * tMotion->mBoneNum];
+        int pBoneNum = tMotion->mBoneNum;
+        LARGE_INTEGER* li = &mGXD[0].mHighResolutionTicks;
+        QueryPerformanceCounter( li );
+        mGXD[0].mTicksForTime2 = (double)li->QuadPart;
+        pPostEffect = float( (mGXD[0].mTicksForTime2 - mGXD[0].mTicksForTime1) / mGXD[0].mTicksForRange );
+        if ( tDiffuseMap )
+        {
+            txNormal = tNormalMap;
+            txSpecular = tSpecularMap;
+            txDiffuse = tDiffuseMap;
+        }
+        else
+        {
+            txDiffuse = &This->mDiffuseMap;
+            txNormal = &This->mNormalMap;
+            txSpecular = &This->mSpecularMap;
+        }
+        v12 = 0.01f;
+        if ( This->mEffect.mAnimationMapInfo[0] == 1 )
+        {
+            txNormal = 0;
+            txSpecular = 0;
+            txDiffuse = &This->mAnimationMap[( (This->mEffect.mAnimationMapInfo[1] * int(pPostEffect * v12)) % This->mAnimationMapNum )];
+        }
+        if ( tDrawSort == 1 )
+        {
+            if ( txDiffuse->mAlphaModeCase == 2 )
+                return;
+        }
+        else if ( txDiffuse->mAlphaModeCase != 2 )
+        {
+                return;
+        }
+        if ( tLODRatio >= 1.0f )
+        {
+            pCurTrisNum = This->mTrisNum[0];
+        }
+        else
+        {
+            pCurTrisNum = (int)(tLODRatio * (This->mTrisNum[0] - 1)) + 1;
+            if ( pCurTrisNum < This->mTrisNum[This->mLODStepNum - 1] )
+                pCurTrisNum = This->mTrisNum[This->mLODStepNum - 1];
+        }
+        tLODStep = 0;
+        if ( This->mLODStepNum > 0 )
+        {
+            //for ( tLODStep = 0; tLODStep < This->mLODStepNum && pCurTrisNum < This->mTrisNum[tLODStep]; tLODStep++ )
+            //{
+            //    if( pCurTrisNum >= This->mTrisNum[tLODStep] ) break;
+            //}
+        }
+        for (tLODStep = 0; tLODStep < This->mLODStepNum && pCurTrisNum < This->mTrisNum[tLODStep]; tLODStep++ )
+            ;
+        if ( tLODStep != This->mLODStepNum )
+        {
+            if ( txDiffuse->mAlphaModeCase == 1 )
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHATESTENABLE, 1 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAFUNC, 5 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAREF, 128 );
+            }
+            else if( txDiffuse->mAlphaModeCase == 2 )
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ZWRITEENABLE, 0 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, 1 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_SRCBLEND, 5 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_DESTBLEND, 6 );
+            }
+            //if ( This->mEffect.mRadiationInfo[0] == 1 )
+            //{
+            //    v19 = 0;
+            //    v20 = &This->mEffect.mRadiationInfo[2];
+            //    v80 = This->mEffect.mRadiationInfo[1] * v56 * v12;
+            //    for( v19 = 0; v19 < 3; v19++ )
+            //    {
+            //        v21 = (float)v20[v19];
+            //        float v69y = (float)v20[v19+4];
+            //        float v69x = v69y - v21;
+            //        v81 = (v69y - v21) * v12;
+            //        v22 = v81;
+            //        if (v81 <= 0.0f)
+            //        {
+            //            v23 = v21 * v12;
+            //        }
+            //        else
+            //        {
+            //            v82 = v80 / v22;
+            //            v69x = v82;
+            //            v83 = v22 * (v82 - v69.x);
+            //            if ( (int)v69x % 2 )
+            //                v23 = v69y * v12 - v83;
+            //            else
+            //                v23 = v21 * v12 + v83;
+            //        }
+            //        v84[v19] = v23;
+            //    }
+            //    amb_light.r = v84[0];
+            //    amb_light.g = v84[1];
+            //    amb_light.b = v84[2];
+            //    dif_light.r = 0.0f;
+            //    dif_light.g = 0.0f;
+            //    dif_light.b = 0.0f;
+            //}
+            //else if ( This->mEffect.mBillboardInfo[0] == 1 )
+            //{
+            //    amb_light.r = mGXD[0].mLight.Diffuse.r * 0.5f + mGXD[0].mLight.Ambient.r;
+            //    amb_light.g = mGXD[0].mLight.Diffuse.g * 0.5f + mGXD[0].mLight.Ambient.g;
+            //    amb_light.b = mGXD[0].mLight.Diffuse.b * 0.5f + mGXD[0].mLight.Ambient.b;
+            //    dif_light.r = 0.0f;
+            //    dif_light.g = 0.0f;
+            //    dif_light.b = 0.0f;
+            //}
+            //else
+            //{
+            //    amb_light.r = mGXD[0].mLight.Ambient.r;
+            //    amb_light.g = mGXD[0].mLight.Ambient.g;
+            //    amb_light.b = mGXD[0].mLight.Ambient.b;
+            //    dif_light.r = mGXD[0].mLight.Diffuse.r;
+            //    dif_light.g = mGXD[0].mLight.Diffuse.g;
+            //    dif_light.b = mGXD[0].mLight.Diffuse.b;
+            //}
+            //amb_light.a = 1.0f;
+            //dif_light.a = 1.0f;
+            //v24 = 0.0f;
+            //v25 = 0.5f;
+            if ( This->mEffect.mRadiationInfo[0] == 1 )
+            {
+                float f38 = pPostEffect;
+                float f49 = This->mEffect.mRadiationInfo[1] * f38 * v12;
+                float f53[3];
+                for ( int i = 0; i < 3; i++ )
+                {
+                    float v50 = float(This->mEffect.mRadiationInfo[i + 6] - This->mEffect.mRadiationInfo[i + 2]) * v12;
+                    if ( v50 <= 0.0f )
+                    {
+                        f53[i] = (float)This->mEffect.mRadiationInfo[i + 2] * v12;
+                    }
+                    else
+                    {
+                        float v51 = f49 / v50;
+                        float v52 = (v51 - v51) * v50;
+                        if ( (int)v51 % 2 )
+                            f53[i] = (float)This->mEffect.mRadiationInfo[i + 6] * v12 - v52;
+                        else
+                            f53[i] = (float)This->mEffect.mRadiationInfo[i + 2] * v12 + v52;
+                    }
+                }
+                amb_light.r = f53[0];
+                amb_light.g = f53[1];
+                amb_light.b = f53[2];
+                dif_light.r = 0.0f;
+                dif_light.g = 0.0f;
+                dif_light.b = 0.0f;
+            }
+            else
+            {
+                if ( This->mEffect.mBillboardInfo[0] == 1 )
+                {
+                    amb_light.r = mGXD[0].mLight.Diffuse.r * 0.5f + mGXD[0].mLight.Ambient.r;
+                    amb_light.g = mGXD[0].mLight.Diffuse.g * 0.5f + mGXD[0].mLight.Ambient.g;
+                    amb_light.b = mGXD[0].mLight.Diffuse.b * 0.5f + mGXD[0].mLight.Ambient.b;
+                    dif_light.r = 0.0f;
+                    dif_light.g = 0.0f;
+                    dif_light.b = 0.0f;
+                }
+                else
+                {
+                    amb_light.r = mGXD[0].mLight.Ambient.r;
+                    amb_light.g = mGXD[0].mLight.Ambient.g;
+                    amb_light.b = mGXD[0].mLight.Ambient.b;
+                    dif_light.r = mGXD[0].mLight.Diffuse.r;
+                    dif_light.g = mGXD[0].mLight.Diffuse.g;
+                    dif_light.b = mGXD[0].mLight.Diffuse.b;
+                }
+            }
+            amb_light.a = 1.0f;
+            dif_light.a = 1.0f;
+            if ( This->mEffect.mBillboardInfo[0] == 1 )
+            {
+                D3DXVECTOR3* f58;
+                float f27 = 0.0f, f28 = 0.0f;
+                if ( This->mEffect.mBillboardInfo[1] == 1 )
+                {
+                    f58 = mGXD[0].mBillboardVertexInfoForAll;
+                    f27 = This->mSize.mBoxSize[0] * 0.5f;
+                    f28 = This->mSize.mBoxSize[0] * 0.5f;
+                }
+                else
+                {
+                    f58 = mGXD[0].mBillboardVertexInfoForY;
+                    f27 = This->mSize.mBoxSize[0] * 0.5f;
+                    f28 = This->mSize.mBoxSize[1] * 0.5f;
+                }
+                D3DXMATRIX* f44 = pMotionMatrix;
+                float f29 = 0.0f;
+                float f30 = 0.0f;
+                float f31 = 0.0f;
+                for ( int i = 0; i < 4; i++ )
+                {
+                    float f45 = This->mVertexBufferForBillboard[i].mW[0];
+                    float f46 = This->mVertexBufferForBillboard[i].mW[1];
+                    float f47 = This->mVertexBufferForBillboard[i].mW[2];
+                    float f48 = 1.0f - f45 - f46 - f47;
+                    float f22[3], f23[3], f24[3], f25[3];
+                    BYTE f39[4];
+                    memcpy( f39, &This->mVertexBufferForBillboard[i].mB, sizeof(f39) );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[0]], f22 );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[1]], f23 );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[2]], f24 );
+                    SKIN2_FOR_GXD__Transform( This, 1, This->mVertexBufferForBillboard[i].mV, &f44[f39[3]], f25 );
+                    f29 = f22[0] * f45 + f23[0] * f46 + f24[0] * f47 + f25[0] * f48 + f29;
+                    f30 = f22[1] * f45 + f23[1] * f46 + f24[1] * f47 + f25[1] * f48 + f30;
+                    f31 = f22[2] * f45 + f23[2] * f46 + f24[2] * f47 + f25[2] * f48 + f31;
+                }
+                f29 = f29 * 0.25f;
+                f30 = f30 * 0.25f;
+                f31 = f31 * 0.25f;
+                This->mVertexBufferForBillboard[0].mV[0] = f29 - f58->x * f27 - f58[1].x * f28;
+                This->mVertexBufferForBillboard[0].mV[1] = f30 - f58->y * f27 - f58[1].y * f28;
+                This->mVertexBufferForBillboard[0].mV[2] = f31 - f58->z * f27 - f58[1].z * f28;
+                This->mVertexBufferForBillboard[1].mV[0] = f29 - f58->x * f27 + f58[1].x * f28;
+                This->mVertexBufferForBillboard[1].mV[1] = f30 - f58->y * f27 + f58[1].y * f28;
+                This->mVertexBufferForBillboard[1].mV[2] = f31 - f58->z * f27 + f58[1].z * f28;
+                This->mVertexBufferForBillboard[2].mV[0] = f58->x * f27 + f29 - f58[1].x * f28;
+                This->mVertexBufferForBillboard[2].mV[1] = f58->y * f27 + f30 - f58[1].y * f28;
+                This->mVertexBufferForBillboard[2].mV[2] = f58->z * f27 + f31 - f58[1].z * f28;
+                This->mVertexBufferForBillboard[3].mV[0] = f58->x * f27 + f29 + f58[1].x * f28;
+                This->mVertexBufferForBillboard[3].mV[1] = f58->y * f27 + f30 + f58[1].y * f28;
+                This->mVertexBufferForBillboard[3].mV[2] = f58->z * f27 + f31 + f58[1].z * f28;
+                if ( mGXD[0].mPresentShaderProgramNumber != 1 )
+                {
+                    mGXD[0].mPresentShaderProgramNumber = 1;
+                    mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mAmbient1_VS_Shader );
+                    mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mAmbient1_PS_Shader );
+                }
+                D3DXMatrixMultiply( (D3DXMATRIX*)&wvp, &mGXD[0].mViewMatrix, &mGXD[0].mPerspectiveMatrix );
+                mGXD[0].mAmbient1_VS_ConstantTable->SetMatrix( mGXD[0].mGraphicDevice, mGXD[0].mAmbient1_VS_WorldViewProjMatrix, (const D3DXMATRIX*)&wvp );
+                mGXD[0].mAmbient1_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient1_VS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mAmbient1_PS_Texture0_DESC.RegisterIndex, txDiffuse->mTexture );
+                mGXD[0].mGraphicDevice->SetVertexDeclaration( mGXD[0].mDECLForSKIN2 );
+                mGXD[0].mGraphicDevice->DrawPrimitiveUP( D3DPT_TRIANGLESTRIP, 2, (const void*)This->mVertexBillboardForUse, sizeof(SKINVERTEX2_FOR_GXD) );
+                mGXD[0].mDRAW_POLYGON_NUM += 2;
+            }
+            else
+            {
+                int renderType = 1;
+                if ( mGXD[0].mNormalMapOptionValue >= 1 )
+                {
+                    if ( mGXD[0].mNormalMapOptionValue == 1 )
+                    {
+                        if ( tLODStep )
+                        {
+                            renderType = 1;
+                        }
+                        else if ( txNormal && txNormal->mTexture )
+                        {
+                            renderType = 2;
+                        }
+                        else
+                        {
+                            renderType = 1;
+                        }
+                    }
+                    else if ( tLODStep )
+                    {
+                        renderType = 1;
+                    }
+                    else if ( txNormal && txNormal->mTexture || txSpecular && txSpecular->mTexture )
+                    {
+                        if ( !txNormal || !txNormal->mTexture || txSpecular && txSpecular->mTexture)
+                            renderType = 3;
+                        else
+                            renderType = 2;
+                    }
+                    else
+                    {
+                        renderType = 1;
+                    }
+                }
+                if ( renderType == 1 )
+                {
+                    if ( mGXD[0].mPresentShaderProgramNumber != 2 )
+                    {
+                        mGXD[0].mPresentShaderProgramNumber = 2;
+                        mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mAmbient2_VS_Shader );
+                        mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mAmbient2_PS_Shader );
+                    }
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&wvp, &mGXD[0].mWorldMatrix, &mGXD[0].mViewMatrix );
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&wvp, (D3DXMATRIX*)&wvp, &mGXD[0].mPerspectiveMatrix );
+                    D3DXMatrixInverse( (D3DXMATRIX*)&worldMatrix, 0, &mGXD[0].mWorldMatrix );
+                    dir_light.x = mGXD[0].mLight.Direction.x * -1.0f;
+                    dir_light.y = mGXD[0].mLight.Direction.y * -1.0f;
+                    dir_light.z = mGXD[0].mLight.Direction.z * -1.0f;
+                    D3DXVec3TransformNormal( (D3DXVECTOR3*)&dir_light, (const D3DXVECTOR3*)&dir_light, (const D3DXMATRIX*)&worldMatrix );
+                    D3DXVec3Normalize( (D3DXVECTOR3*)&dir_light, (const D3DXVECTOR3*)&dir_light );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetMatrixArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_KeyMatrix, (const D3DXMATRIX*)pMotionMatrix, pBoneNum );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetMatrix( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_WorldViewProjMatrix, (const D3DXMATRIX*)&wvp );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_LightDirection, (const FLOAT*)&dir_light, 3 );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                    mGXD[0].mAmbient2_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mAmbient2_VS_LightDiffuse, (const FLOAT*)&dif_light, 3 );
+                    mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mAmbient2_PS_Texture0_DESC.RegisterIndex, txDiffuse->mTexture );
+                    pCurTrisNum = This->mTrisNum[tLODStep];
+                }
+                else if ( renderType == 2 )
+                {
+                    if ( mGXD[0].mPresentShaderProgramNumber != 3 )
+                    {
+                        mGXD[0].mPresentShaderProgramNumber = 3;
+                        mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mNormal1_VS_Shader );
+                        mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mNormal1_PS_Shader );
+                    }
+
+                    D3DXMatrixMultiply( &wvp, &mGXD[0].mWorldMatrix, &mGXD[0].mViewMatrix );
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&wvp, &wvp, &mGXD[0].mPerspectiveMatrix );
+                    D3DXMatrixInverse( &worldMatrix, 0, &mGXD[0].mWorldMatrix );
+                    dir_light.x = mGXD[0].mLight.Direction.x * -1.0f;
+                    dir_light.y = mGXD[0].mLight.Direction.y * -1.0f;
+                    dir_light.z = mGXD[0].mLight.Direction.z * -1.0f;
+                    D3DXVec3TransformNormal( &dir_light, &dir_light, &worldMatrix );
+                    D3DXVec3Normalize( &dir_light, &dir_light );
+
+                    mGXD[0].mNormal1_VS_ConstantTable->SetMatrixArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal1_VS_KeyMatrix, (const D3DXMATRIX*)pMotionMatrix, pBoneNum );
+                    mGXD[0].mNormal1_VS_ConstantTable->SetMatrix( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_VS_WorldViewProjMatrix, &wvp);
+                    mGXD[0].mNormal1_VS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_VS_LightDirection, (const FLOAT*)&dir_light, 3 );
+                    mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mNormal1_PS_Texture0_DESC.RegisterIndex, (IDirect3DTexture9*)txDiffuse->mTexture );
+                    mGXD[0].mGraphicDevice->SetTexture( mGXD[0].mNormal1_PS_Texture1_DESC.RegisterIndex, (IDirect3DTexture9*)txNormal->mTexture );
+                    mGXD[0].mNormal1_PS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_PS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                    mGXD[0].mNormal1_PS_ConstantTable->SetFloatArray( mGXD[0].mGraphicDevice, mGXD[0].mNormal1_PS_LightDiffuse, (const FLOAT*)&dif_light, 3 );
+                }
+                else
+                {
+                    if ( mGXD[0].mPresentShaderProgramNumber != 4 )
+                    {
+                        mGXD[0].mPresentShaderProgramNumber = 4;
+                        mGXD[0].mGraphicDevice->SetVertexShader( mGXD[0].mNormal2_VS_Shader );
+                        mGXD[0].mGraphicDevice->SetPixelShader( mGXD[0].mNormal2_PS_Shader );
+                    }
+                    D3DXMatrixMultiply( &wvp, &mGXD[0].mWorldMatrix, &mGXD[0].mViewMatrix );
+                    D3DXMatrixMultiply( (D3DXMATRIX*)&wvp, (const D3DXMATRIX*)&wvp, &mGXD[0].mPerspectiveMatrix );
+                    D3DXMatrixInverse( &worldMatrix, 0, &mGXD[0].mWorldMatrix );
+                    dir_light.x = mGXD[0].mLight.Direction.x * -1.0f;
+                    dir_light.y = mGXD[0].mLight.Direction.y * -1.0f;
+                    dir_light.z = mGXD[0].mLight.Direction.z * -1.0f;
+                    D3DXVec3TransformNormal( (D3DXVECTOR3*)&dir_light, (D3DXVECTOR3*)&dir_light, &worldMatrix );
+                    D3DXVec3Normalize( &dir_light, &dir_light );
+                    camEye = mGXD[0].mCameraEye;
+                    D3DXVec3TransformCoord( (D3DXVECTOR3*)&camEye, (const D3DXVECTOR3*)&camEye, &worldMatrix );
+
+                    mGXD[0].mNormal2_VS_ConstantTable->SetMatrixArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_KeyMatrix, (const D3DXMATRIX*)pMotionMatrix, pBoneNum );
+                    mGXD[0].mNormal2_VS_ConstantTable->SetMatrix( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_WorldViewProjMatrix, &wvp );
+                    mGXD[0].mNormal2_VS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_LightDirection, (const FLOAT*)&dir_light, 3 );
+                    mGXD[0].mNormal2_VS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_VS_CameraEye, (const FLOAT*)&camEye, 3 );
+                    mGXD[0].mGraphicDevice->SetTexture( TW2AddIn::mGXD[0].mNormal2_PS_Texture0_DESC.RegisterIndex, (IDirect3DTexture9*)txDiffuse->mTexture );
+                    mGXD[0].mGraphicDevice->SetTexture( TW2AddIn::mGXD[0].mNormal2_PS_Texture1_DESC.RegisterIndex, (IDirect3DTexture9*)txNormal->mTexture );
+                    mGXD[0].mGraphicDevice->SetTexture( TW2AddIn::mGXD[0].mNormal2_PS_Texture2_DESC.RegisterIndex, (IDirect3DTexture9*)txSpecular->mTexture );
+                    mGXD[0].mNormal2_PS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_PS_LightAmbient, (const FLOAT*)&amb_light, 3 );
+                    mGXD[0].mNormal2_PS_ConstantTable->SetFloatArray( TW2AddIn::mGXD[0].mGraphicDevice, TW2AddIn::mGXD[0].mNormal2_PS_LightDiffuse, (const FLOAT*)&dif_light, 3 );
+                }
+                mGXD[0].mGraphicDevice->SetStreamSource( 0, This->mVertexBuffer[tLODStep], 0, sizeof(SKINVERTEX2_FOR_GXD) );
+                mGXD[0].mGraphicDevice->SetIndices( This->mIndexBuffer[tLODStep] );
+                mGXD[0].mGraphicDevice->SetVertexDeclaration( mGXD[0].mDECLForSKIN2 );
+                mGXD[0].mGraphicDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, This->mVertexNum[tLODStep], 0, This->mTrisNum[tLODStep] );
+                mGXD[0].mDRAW_POLYGON_NUM += This->mTrisNum[tLODStep];
+            }
+            if ( txDiffuse->mAlphaModeCase == 1)
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHAFUNC, 8 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHATESTENABLE, 0 );
+            }
+            else if ( txDiffuse->mAlphaModeCase == 2 )
+            {
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_DESTBLEND, 1 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_SRCBLEND, 2 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, 0 );
+                mGXD[0].mGraphicDevice->SetRenderState( D3DRS_ZWRITEENABLE, 1 );
+            }
+        }
+    }
+    #endif
+
+    #endif
+}
+
+#undef THISS
+#undef THISC
+#undef This
+
+END_NS

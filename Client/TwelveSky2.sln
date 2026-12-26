@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31912.275
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TwelveSky2", "TwelveSky2.vcxproj", "{933507B1-23E8-4DDE-B707-F7443E3578AF}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TwelveSky2UI", "TwelveSky2UI.vcxproj", "{595B0802-B0D9-4841-B772-E2309D78691B}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TwelveSky0CoreGXD", "TwelveSky0CoreGXD.vcxproj", "{F8ACFA67-2274-42E3-8D85-F8E51CEFCFCE}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TwelveSky2Module", "Module\TwelveSky2Module.vcxproj", "{646F7EBB-2A0A-4C93-B43E-48A92C6F1D90}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Function", "Function", "{16234AF1-009D-4B4F-B888-2515D0F9370D}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Header\function.h = ..\..\Header\function.h
+		..\..\Header\itemsort99.h = ..\..\Header\itemsort99.h
+		..\..\Header\use_inventory.h = ..\..\Header\use_inventory.h
+		..\..\Header\zlibpacket.h = ..\..\Header\zlibpacket.h
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Protocol", "Protocol", "{3181D8EE-C851-4F3E-BB6D-CD4F42682081}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\Header\Protocol\CLIENT.h = ..\..\Header\Protocol\CLIENT.h
+		..\..\Header\Protocol\DEFINE.h = ..\..\Header\Protocol\DEFINE.h
+		..\..\Header\Protocol\LOGIN.h = ..\..\Header\Protocol\LOGIN.h
+		..\..\Header\Protocol\STRUCT.h = ..\..\Header\Protocol\STRUCT.h
+		..\..\Header\Protocol\ZONE.h = ..\..\Header\Protocol\ZONE.h
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		ExeEUM33|Win32 = ExeEUM33|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{933507B1-23E8-4DDE-B707-F7443E3578AF}.ExeEUM33|Win32.ActiveCfg = ExeEUM33|Win32
+		{933507B1-23E8-4DDE-B707-F7443E3578AF}.ExeEUM33|Win32.Build.0 = ExeEUM33|Win32
+		{595B0802-B0D9-4841-B772-E2309D78691B}.ExeEUM33|Win32.ActiveCfg = ExeEUM33|Win32
+		{595B0802-B0D9-4841-B772-E2309D78691B}.ExeEUM33|Win32.Build.0 = ExeEUM33|Win32
+		{F8ACFA67-2274-42E3-8D85-F8E51CEFCFCE}.ExeEUM33|Win32.ActiveCfg = ExeEUM33|Win32
+		{F8ACFA67-2274-42E3-8D85-F8E51CEFCFCE}.ExeEUM33|Win32.Build.0 = ExeEUM33|Win32
+		{646F7EBB-2A0A-4C93-B43E-48A92C6F1D90}.ExeEUM33|Win32.ActiveCfg = ExeEUM33|Win32
+		{646F7EBB-2A0A-4C93-B43E-48A92C6F1D90}.ExeEUM33|Win32.Build.0 = ExeEUM33|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {15E1D87E-0ED7-4D22-ADE1-310092CE0D27}
+	EndGlobalSection
+EndGlobal

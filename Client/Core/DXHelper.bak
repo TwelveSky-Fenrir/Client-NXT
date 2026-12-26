@@ -1,0 +1,49 @@
+#ifndef DXHELPER_H
+#define DXHELPER_H
+
+
+#include <d3dx9.h>
+
+
+inline D3DXVECTOR3* WINAPI D3DXVec3Normalize( D3DVECTOR *pOut, D3DVECTOR*pV )
+{
+    return ::D3DXVec3Normalize( (D3DXVECTOR3*)pOut, (D3DXVECTOR3*)pV );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3TransformCoord( D3DXVECTOR3 *pOut, float *pV, D3DXMATRIX *pM )
+{
+    return ::D3DXVec3TransformCoord( pOut, (D3DXVECTOR3*)pV, pM );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3TransformCoord( float *pOut, float *pV, D3DXMATRIX *pM )
+{
+    return ::D3DXVec3TransformCoord( (D3DXVECTOR3*)pOut, (D3DXVECTOR3*)pV, pM );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3TransformCoord( float *pOut, D3DXVECTOR3 *pV, D3DXMATRIX *pM )
+{
+    return ::D3DXVec3TransformCoord( (D3DXVECTOR3*)pOut, (D3DXVECTOR3*)pV, pM );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3TransformNormal( float *pOut, D3DXVECTOR3 *pV, D3DXMATRIX *pM )
+{
+    return ::D3DXVec3TransformNormal( (D3DXVECTOR3*)pOut, pV, pM );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3TransformNormal( float *pOut, float *pV, D3DXMATRIX *pM )
+{
+    return ::D3DXVec3TransformNormal( (D3DXVECTOR3*)pOut, (D3DXVECTOR3*)pV, pM );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3TransformNormal( D3DXVECTOR3 *pOut, float *pV, D3DXMATRIX *pM )
+{
+    return ::D3DXVec3TransformNormal( pOut, (D3DXVECTOR3*)pV, pM );
+}
+
+inline D3DXVECTOR3* WINAPI D3DXVec3Normalize(float* pOut, float* pV)
+{
+    return ::D3DXVec3Normalize( (D3DXVECTOR3*)pOut, (D3DXVECTOR3*)pV );
+}
+
+
+#endif // !DXHELPER_H

@@ -1,0 +1,376 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{1FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{13995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{17DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    </Filter>
+    <Filter Include="Source Files\S00">
+      <UniqueIdentifier>{1480a21b-ccd3-4ec6-8391-43d72b019f2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S01">
+      <UniqueIdentifier>{1e431611-fa4b-4e05-aa7c-0d95ebeb8d1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S02">
+      <UniqueIdentifier>{16874e2d-c808-44d8-8f03-aaf03e0303a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S03">
+      <UniqueIdentifier>{152cb868-c04d-484c-bcb5-7e773fa33174}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S04">
+      <UniqueIdentifier>{135770f2-26b2-403f-aa78-a1331e4c510f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S05">
+      <UniqueIdentifier>{1bf3c7ea-f81f-453e-8a72-41b412396d80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S06">
+      <UniqueIdentifier>{1e4a9a13-be7b-484f-a770-9cf222bdc38c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\S07">
+      <UniqueIdentifier>{129d1924-99c1-4ab3-94e0-d1a3daffdb7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\GameConfig">
+      <UniqueIdentifier>{13b2ce4d-f21a-4887-aaf5-24851ba656c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\GameSystem">
+      <UniqueIdentifier>{11bc614f-2d49-4bb7-b000-ee541f4f8a31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\GameData">
+      <UniqueIdentifier>{a3994713-38a0-47d6-91ed-8c209ee7a743}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AntiCheat.h">
+      <Filter>Source Files\S00</Filter>
+    </ClInclude>
+    <ClInclude Include="CIMGUI.h">
+      <Filter>Source Files\S07</Filter>
+    </ClInclude>
+    <ClInclude Include="CInnerAuto.h">
+      <Filter>Source Files\S01</Filter>
+    </ClInclude>
+    <ClInclude Include="H02_GNetwork.h">
+      <Filter>Source Files\S02</Filter>
+    </ClInclude>
+    <ClInclude Include="H03_GData.h">
+      <Filter>Source Files\S03</Filter>
+    </ClInclude>
+    <ClInclude Include="H04_GInput.h">
+      <Filter>Source Files\S04</Filter>
+    </ClInclude>
+    <ClInclude Include="H05_GMain.h">
+      <Filter>Source Files\S05</Filter>
+    </ClInclude>
+    <ClInclude Include="H06_GPlay.h">
+      <Filter>Source Files\S06</Filter>
+    </ClInclude>
+    <ClInclude Include="GameConfig\CFONTCOLOR.h">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClInclude>
+    <ClInclude Include="GameConfig\CGAMEOPTION.h">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClInclude>
+    <ClInclude Include="GameConfig\CZONEMOVEINFO.h">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClInclude>
+    <ClInclude Include="GameConfig\CZONENPCINFO.h">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClInclude>
+    <ClInclude Include="GameConfig\GameConfig.h">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClInclude>
+    <ClInclude Include="GameSystem\GameSystem.h">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="H01_Platform.h">
+      <Filter>Source Files\S01</Filter>
+    </ClInclude>
+    <ClInclude Include="H099_LoaderThread.h">
+      <Filter>Source Files\S03</Filter>
+    </ClInclude>
+    <ClInclude Include="H090_Img.h">
+      <Filter>Source Files\S03</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\CGAMEMESSAGE.h">
+      <Filter>Source Files\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\CZONENAME.h">
+      <Filter>Source Files\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\GameData.h">
+      <Filter>Source Files\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\CGAMENOTICE.h">
+      <Filter>Source Files\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\CBADCHAT.h">
+      <Filter>Source Files\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData\CBADWORD.h">
+      <Filter>Source Files\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource\resource.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
+    <ClInclude Include="H02_GTransfer.h">
+      <Filter>Source Files\S02</Filter>
+    </ClInclude>
+    <ClInclude Include="KAntiCheat.h">
+      <Filter>Source Files\S00</Filter>
+    </ClInclude>
+    <ClInclude Include="ccddaabb.h">
+      <Filter>Source Files\S00</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CIMGUI.cpp">
+      <Filter>Source Files\S07</Filter>
+    </ClCompile>
+    <ClCompile Include="CInnerAuto.cpp">
+      <Filter>Source Files\S01</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files\S00</Filter>
+    </ClCompile>
+    <ClCompile Include="S01_Platform.cpp">
+      <Filter>Source Files\S01</Filter>
+    </ClCompile>
+    <ClCompile Include="S02_GNetwork.cpp">
+      <Filter>Source Files\S02</Filter>
+    </ClCompile>
+    <ClCompile Include="S02_GTransfer.cpp">
+      <Filter>Source Files\S02</Filter>
+    </ClCompile>
+    <ClCompile Include="S02_GWorker.cpp">
+      <Filter>Source Files\S02</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GData.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GData01.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GImage.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GMobject.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GMotion.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GParticle.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GSobject.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GSobject_Old.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GSound.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GThread.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GWorld.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GWSound.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S04_GEditbox.cpp">
+      <Filter>Source Files\S04</Filter>
+    </ClCompile>
+    <ClCompile Include="S04_GInput.cpp">
+      <Filter>Source Files\S04</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GFactor.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain00.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain01.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain02.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain03.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain04.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain05.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain06.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMyInfo.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GUtil.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GAvatarObject.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GDeputyPShopObject.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GEffectObject.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GItemObject.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GMonsterObject.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GNpcObject.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GPlay01.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="Setup.cpp">
+      <Filter>Source Files\S01</Filter>
+    </ClCompile>
+    <ClCompile Include="H01_Platform.cpp">
+      <Filter>Source Files\S01</Filter>
+    </ClCompile>
+    <ClCompile Include="GameConfig\CFONTCOLOR.cpp">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClCompile>
+    <ClCompile Include="GameConfig\CGAMEOPTION.cpp">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClCompile>
+    <ClCompile Include="GameConfig\CZONEMAININFO.cpp">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClCompile>
+    <ClCompile Include="GameConfig\CZONEMOVEINFO.cpp">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClCompile>
+    <ClCompile Include="GameConfig\CZONENPCINFO.cpp">
+      <Filter>Source Files\GameConfig</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CHELP.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CITEM.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CLEVEL.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CMONSTER.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CNPC.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CPET.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CQUEST.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CSKILL.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSystem\CSOCKET.cpp">
+      <Filter>Source Files\GameSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="S06_GPlay02.cpp">
+      <Filter>Source Files\S06</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\CGAMEMESSAGE.cpp">
+      <Filter>Source Files\GameData</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\CZONENAME.cpp">
+      <Filter>Source Files\GameData</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\CGAMENOTICE.cpp">
+      <Filter>Source Files\GameData</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\CBADCHAT.cpp">
+      <Filter>Source Files\GameData</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData\CBADWORD.cpp">
+      <Filter>Source Files\GameData</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\PtrHelper.cpp">
+      <Filter>Source Files\S00</Filter>
+    </ClCompile>
+    <ClCompile Include="S02_GWorker_UseItem.cpp">
+      <Filter>Source Files\S02</Filter>
+    </ClCompile>
+    <ClCompile Include="S02_GWorker_UnUseItem.cpp">
+      <Filter>Source Files\S02</Filter>
+    </ClCompile>
+    <ClCompile Include="S090_Img.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="S05_GMain07.cpp">
+      <Filter>Source Files\S05</Filter>
+    </ClCompile>
+    <ClCompile Include="S07_GUI01.cpp">
+      <Filter>Source Files\S07</Filter>
+    </ClCompile>
+    <ClCompile Include="S03_GSobject3.cpp">
+      <Filter>Source Files\S03</Filter>
+    </ClCompile>
+    <ClCompile Include="ccddaabb.cpp">
+      <Filter>Source Files\S00</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resource\Platform.ico">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform01.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform02.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform03.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform04.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform05.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform06.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform07.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform08.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resource\Platform09.cur">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Resource\TwelveSky2.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

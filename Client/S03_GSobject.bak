@@ -1,0 +1,513 @@
+#include "H01_Platform.h"
+#include "H099_LoaderThread.h"
+
+#ifdef ts2client
+#define THISS GSOBJECT *This
+#define THISC GSOBJECT *This,
+#define pDATA ((TW2AddIn::SOBJECT2_FOR_GXD*)&mDATA)
+#define ppDATA ((TW2AddIn::SOBJECT2_FOR_GXD*)&This->mDATA)
+#define Thiz ((GSOBJECT*)&This)
+#endif
+
+#define addr_gs_ctor 0x004D4C90
+#define addr_gs_dtor 0x004D4D10
+#define addr_gs_init 0x004D4D40
+#define addr_gs_free 0x004D51E0
+#define addr_gs_load 0x004D5220
+#define addr_gs_pfm 0x004D52D0
+#define addr_gs_getsobjectcoord 0x004D5310
+#define addr_gs_displaysobject 0x004D56B0
+#define addr_gs_displaysobjectforeffect 0x004D5800
+#define addr_gs_setusedtime 0x004D5950
+
+#define USE_MYGSOBJECT
+#ifndef USE_MYGSOBJECT
+GSOBJECT::GSOBJECT( void )
+{
+    #ifndef ts2client
+    mCheckValidState = FALSE;
+    InitializeCriticalSection( &mLock );
+    #endif
+}
+
+GSOBJECT::~GSOBJECT( void )
+{
+    #ifndef ts2client
+    DeleteCriticalSection( &mLock );
+    #endif
+}
+
+GSOBJECT::GSOBJECT( THISS )
+{
+	CVOID_ARG0( GSOBJECT, GSOBJECT, addr_gs_ctor, This );
+}
+
+void GSOBJECT::DGSOBJECT( THISS )
+{
+	CVOID_ARG0( GSOBJECT, DGSOBJECT, addr_gs_dtor, This );
+}
+
+void GSOBJECT::Init( THISC int tValue01, int tValue02, int tValue03, int tValue04, int tValue05, int tValue06 )
+{
+	CVOID_ARG6( GSOBJECT, Init, addr_gs_init, This, int, tValue01, int, tValue02, int, tValue03, int, tValue04, int, tValue05, int, tValue06 );
+}
+
+void GSOBJECT::Free( THISS )
+{
+	CVOID_ARG0( GSOBJECT, Free, addr_gs_free, This );
+}
+
+BOOL GSOBJECT::Load( THISC BOOL tLoadSort )
+{
+	CRET_ARG1(BOOL, GSOBJECT, Load, addr_gs_load, This, BOOL, tLoadSort );
+	return result;
+}
+
+void GSOBJECT::ProcessForMemory( THISC float tPresentTime, float tValidTimeLength )
+{
+    //CVOID_ARG2( GSOBJECT, ProcessForMemory, addr_gs_pfm, This, float, tPresentTime, float, tValidTimeLength );
+	if( !This->mCheckValidState )
+	{
+		return;
+	}
+	if( ( tPresentTime - This->mLastUsedTime ) > tValidTimeLength )
+	{
+        GSOBJECT::Free( This );
+	}
+}
+
+#define USE_MY_GetSObjectCoord
+void GSOBJECT::GetSObjectCoord( THISC int tSkinIndex, float tCoord[3], float pFrame, float tL[3], float tYAngle, GMOTION* tMOTION, BOOL tLoadSort )
+{
+    #ifndef USE_MY_GetSObjectCoord
+	CVOID_ARG7( GSOBJECT, GetSObjectCoord, addr_gs_getsobjectcoord, This, int, tSkinIndex, float[3], tCoord, float, pFrame, float[3], tL, float, tYAngle, GMOTION*, tMOTION, BOOL, tLoadSort );
+    #else
+    TW2AddIn::MOTION2_FOR_GXD* pMOTION = NULL;
+	if( tMOTION == NULL )
+	{
+		return;
+	}
+    pMOTION = GMOTION::GetMotionPointer( tMOTION, tLoadSort );
+	if( pMOTION == NULL )
+	{
+		return;
+	}
+	if( !This->mCheckValidState )
+	{
+		if( !GSOBJECT::Load( This, tLoadSort ) )
+		{
+			return;
+		}
+		This->mCheckValidState = TRUE;
+	}
+	This->mLastUsedTime = mApp[0].hPresentElapsedSeconds;
+
+	float tA[3], tScale[3];
+
+	tA[0] = 0.0f;
+	tA[1] = tYAngle;
+	tA[2] = 0.0f;
+
+    tScale[0] = 1.0f;
+    tScale[1] = 1.0f;
+    tScale[2] = 1.0f;
+
+	TW2AddIn::SOBJECT2_FOR_GXD::GetSkinCoord( &This->mDATA, tSkinIndex, &tScale[0], &tL[0], &tA[0], pMOTION, pFrame, &tCoord[0] );
+    #endif
+}
+
+void GSOBJECT::DisplaySObjectShadow( THISC float pFrame, float tL[3], float tYAngle, float tHeightForCulling, void* tWorld, GMOTION* tMOTION, BOOL tLoadSort )
+{
+	CVOID_ARG7( GSOBJECT, DisplaySObjectShadow, 0x004D53D0, This, float, pFrame, float[3], tL, float, tYAngle, float, tHeightForCulling, void*, tWorld, GMOTION*, tMOTION, BOOL, tLoadSort );
+}
+
+void GSOBJECT::DisplaySObjectLowShadow( THISC float pFrame, float tL[3], float tYAngle, float tHeightForCulling, void* tWorld, GMOTION* tMOTION, BOOL tLoadSort )
+{
+	CVOID_ARG7( GSOBJECT, DisplaySObjectShadow, 0x004D5540, This, float, pFrame, float[3], tL, float, tYAngle, float, tHeightForCulling, void*, tWorld, GMOTION*, tMOTION, BOOL, tLoadSort );
+}
+
+void GSOBJECT__DisplaySObject( GSOBJECT* This, int tDrawSort, float pFrame, float tL[3], float tYAngle, float tHeightForCulling, GMOTION* tMOTION, BOOL tLoadSort, 
+    TW2AddIn::TEXTURE_FOR_GXD* pDiffuseMap,
+    TW2AddIn::TEXTURE_FOR_GXD* pNormalMap,
+    TW2AddIn::TEXTURE_FOR_GXD* pSpecluaMap
+)
+{
+    TW2AddIn::MOTION2_FOR_GXD* pMOTION;
+    float tAngle[3];
+    float tScale[3];
+ 
+    if( !This->mCheckValidState )
+    {
+        if( !GSOBJECT::Load( This, tLoadSort ) )
+        {
+            return;
+        }
+    }
+ 
+    tAngle[0] = 0.0f;
+    tAngle[1] = tYAngle;
+    tAngle[2] = 0.0f;
+
+    tScale[0] = 1.0f;
+    tScale[1] = 1.0f;
+    tScale[2] = 1.0f;
+
+    mPOINTER[0].bIsRenderSOjbect25 = 1;
+    This->mLastUsedTime = mApp[0].hPresentElapsedSeconds;
+    pMOTION = GMOTION::GetMotionPointer( tMOTION, tLoadSort );
+    if ( !pMOTION )
+    {
+        pMOTION = &mGDATA[0].mBlankMotion2;
+    }
+    TW2AddIn::SOBJECT2_FOR_GXD::Draw( &This->mDATA, tHeightForCulling, tScale, tL, tAngle, tDrawSort, pMOTION, pFrame, pDiffuseMap, pNormalMap, pSpecluaMap );
+}
+
+#define USE_MY_DisplaySObject
+void GSOBJECT::DisplaySObject( THISC int tDrawSort, float pFrame, float tL[3], float tYAngle, float tHeightForCulling, GMOTION* tMOTION, BOOL tLoadSort )
+{
+    #ifndef USE_MY_DisplaySObject
+	CVOID_ARG7( GSOBJECT, DisplaySObject, addr_gs_displaysobject, This, int, tDrawSort, float, pFrame, float[3], tL, float, tYAngle, float, tHeightForCulling, GMOTION*, tMOTION, BOOL, tLoadSort );
+    #else
+    GSOBJECT__DisplaySObject( This, tDrawSort, pFrame, tL, tYAngle, tHeightForCulling, tMOTION, tLoadSort, 0, 0, 0 );
+    #endif
+}
+
+#define USE_MY_DisplaySObjectForEffect
+void GSOBJECT::DisplaySObjectForEffect( THISC int tDrawSort, TW2AddIn::TEXTURE_FOR_GXD* tTEXTURE, float pFrame, float tL[3], float tYAngle, float tHeightForCulling, GMOTION* tMOTION, BOOL tLoadSort )
+{
+    #ifndef USE_MY_DisplaySObjectForEffect
+	CVOID_ARG8( GSOBJECT, DisplaySObjectForEffect, addr_gs_displaysobjectforeffect, This, int, tDrawSort, TW2AddIn::TEXTURE_FOR_GXD*, tTEXTURE, float, pFrame, float[3], tL, float, tYAngle, float, tHeightForCulling, GMOTION*, tMOTION, BOOL, tLoadSort );
+    #else
+    GSOBJECT__DisplaySObject( This, tDrawSort, pFrame, tL, tYAngle, tHeightForCulling, tMOTION, tLoadSort, tTEXTURE, 0, 0 );
+    #endif
+}
+
+void GSOBJECT::SetUsedTime( THISC float tPresentTime )
+{
+//	CVOID_ARG1( GSOBJECT, SetUsedTime, addr_gs_setusedtime, This, float, tPresentTime );
+    This->mCheckValidState = 1;
+    This->mLastUsedTime = tPresentTime;
+}
+
+#else
+
+GSOBJECT::GSOBJECT( void )
+{
+    mCheckValidState = FALSE;
+    TW2AddIn::SOBJECT2_FOR_GXD::Init(&this->mDATA);//
+    //#ifndef ts2undef
+    InitializeCriticalSection( &mLock );
+    //#endif
+}
+
+GSOBJECT::~GSOBJECT( void )
+{
+    //#ifndef ts2undef
+    DeleteCriticalSection( &mLock );
+    //#endif
+}
+
+GSOBJECT::GSOBJECT( THISS )
+{
+	This->mCheckValidState = FALSE;
+    TW2AddIn::SOBJECT2_FOR_GXD::Init(&This->mDATA);//
+    //#ifdef USE_GTHREAD
+	InitializeCriticalSection( &This->mLock );
+    //#endif
+}
+
+void GSOBJECT::DGSOBJECT( THISS )
+{
+    //#ifdef USE_GTHREAD
+	DeleteCriticalSection( &This->mLock );
+    //#endif
+}
+
+void GSOBJECT::Init( THISS, int tValue01, int tValue02, int tValue03, int tValue04, int tValue05, int tValue06 )
+{
+    switch ( tValue01 )
+    {
+    case 1:
+        switch ( tValue04 )
+        {
+        case 14:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d003%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue05 + 1 );
+            break;
+        case 15:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d004%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue05 + 1 );
+            break;
+        case 16:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d014%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue05 + 1 );
+            break;
+        case 17:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d012%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue05 + 1 );
+            break;
+        case 18:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d013%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue05 + 1 );
+            break;
+        case 19:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d008%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue05 + 1 );
+            break;
+        case 20:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d015%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue05 + 1 );
+            break;
+        case 21:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d016%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue05 + 1 );
+            break;
+        default:
+            sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001\\C%03d%03d%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1, tValue05 + 1 );
+            break;
+        }
+        break;
+    case 2:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\002\\N%03d%03d001.SOBJECT", tValue02 + 1, tValue03 + 1 );
+        break;
+    case 3:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\003\\M%03d%03d%03d.SOBJECT", tValue02 + 1, tValue03 + 1, tValue04 + 1 );
+        break;
+    case 4:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\004\\P%03d%03d%03d.SOBJECT", tValue02 + 1, tValue03 + 1, tValue04 + 1 );
+        break;
+    case 5:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\005\\L%03d%03d%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1, tValue05 + 1 );
+        break;
+    case 6:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\006\\W%03d%03d%03d%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1, tValue05 + 1, tValue06 + 1 );
+        break;
+    case 7:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\007\\H%03d%03d%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1, tValue05 + 1 );
+        break;
+    case 9:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\009\\Y%03d%03d.SOBJECT", tValue02 + 1, tValue03 + 1 );
+        break;
+    case 10:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\005\\L%03d%03d%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue04 + 1, tValue05 + 1 );
+        break;
+    case 11:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\010\\A%03d001%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1 );
+        break;
+    case 12:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\010\\A%03d004%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1 );
+        break;
+    case 13:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\010\\A%03d001%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue04 + 1 );
+        break;
+    case 14:
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\010\\A%03d004%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue04 + 1 );
+        break;
+    case 928://2.8 Cape
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\001_28\\C%03d%03d%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1, tValue05 + 1 );
+        break;
+    case 1027://2.8 costume M
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\010_28\\A%03d001%03d.SOBJECT", tValue02 + 3 * tValue03 + 1, tValue04 + 1 );
+        break;
+    case 1028://2.8 costume F
+        sprintf( This->mFileName, "G03_GDATA\\D04_GSOBJECT\\010_28\\A%03d001%03d.SOBJECT", tValue02 + 3 * tValue03 + 7, tValue04 + 1 );
+        break;
+    default:
+        sprintf( This->mFileName, "" );
+        return;
+    }
+}
+
+void GSOBJECT::Free( THISS )
+{
+    //#ifdef USE_GTHREAD
+	EnterCriticalSection( &This->mLock );
+    //#endif
+	This->mCheckValidState = FALSE;
+    TW2AddIn::SOBJECT2_FOR_GXD::Free(&This->mDATA);
+    //#ifdef USE_GTHREAD
+	LeaveCriticalSection( &This->mLock );
+    //#endif
+}
+
+BOOL GSOBJECT::Load( THISS, BOOL tLoadSort )
+{
+    BOOL result;
+
+    //#ifdef USE_GTHREAD
+    if ( !tLoadSort )
+        return CSobjectLoaderThread::PushJob( &mGDATA[0].mSobjectLoaderThread, This );
+    EnterCriticalSection( &This->mLock );
+    //#endif
+    if ( This->mCheckValidState )
+    {
+        This->mLastUsedTime = mApp[0].hPostSecondsForLogic;
+        //result = 1;
+    }
+    else if ( TW2AddIn::SOBJECT2_FOR_GXD::Load( &This->mDATA, This->mFileName, tLoadSort ) )
+    {
+        This->mCheckValidState = TRUE;
+        This->mLastUsedTime = mApp[0].hPostSecondsForLogic;
+        //result = 1;
+    }
+    else
+    {
+        //#ifdef USE_GTHREAD
+        //LeaveCriticalSection( &This->mLock );
+        //#endif
+        //result = 0;
+    }
+    //#ifdef USE_GTHREAD
+    LeaveCriticalSection( &This->mLock );
+    //#endif
+    result = This->mCheckValidState;
+    return result;
+}
+//PROCESS_FOR_MEMORY
+void GSOBJECT::ProcessForMemory( THISS, float tPresentTime, float tValidTimeLength )
+{
+	if( !This->mCheckValidState )
+	{
+		return;
+	}
+	if( ( tPresentTime - This->mLastUsedTime ) > tValidTimeLength )
+	{
+        GSOBJECT::Free( This );
+	}
+}
+//GET_SOBJECT_COORD
+void GSOBJECT::GetSObjectCoord( THISS, int tSkinIndex, float tCoord[3], float pFrame, float tL[3], float tYAngle, GMOTION *tMOTION, BOOL tLoadSort )
+{
+	//if( !tMOTION->UseForSObject( tLoadSort ) )
+	//{
+	//	return;
+	//}
+    if( !tMOTION )
+        return;
+	TW2AddIn::MOTION2_FOR_GXD* pMOTION = GMOTION::GetMotionPointer( tMOTION, tLoadSort );
+	if( pMOTION == NULL )
+	{
+		return;
+	}
+	if( !This->mCheckValidState )
+	{
+		if( !GSOBJECT::Load( This, tLoadSort ) )
+		{
+			return;
+		}
+	}
+	This->mLastUsedTime = mApp[0].hPresentElapsedSeconds;
+
+	float tA[3], fScale[3];
+
+	tA[0] = 0.0f;
+	tA[1] = tYAngle;
+	tA[2] = 0.0f;
+    fScale[0] = 1.0f;
+    fScale[1] = 1.0f;
+    fScale[2] = 1.0f;
+    TW2AddIn::SOBJECT2_FOR_GXD::GetSkinCoord( &This->mDATA, tSkinIndex, fScale, tL, tA, pMOTION, pFrame, tCoord );
+}
+
+void GSOBJECT::DisplaySObjectShadow( THISC float pFrame, float tL[3], float tYAngle, float tHeightForCulling, void* tWorld, GMOTION* tMOTION, BOOL tLoadSort )
+{
+	CVOID_ARG7( GSOBJECT, DisplaySObjectShadow, 0x004D53D0, This, float, pFrame, float[3], tL, float, tYAngle, float, tHeightForCulling, void*, tWorld, GMOTION*, tMOTION, BOOL, tLoadSort );
+}
+
+void GSOBJECT::DisplaySObjectLowShadow( THISC float pFrame, float tL[3], float tYAngle, float tHeightForCulling, void* tWorld, GMOTION* tMOTION, BOOL tLoadSort )
+{
+	CVOID_ARG7( GSOBJECT, DisplaySObjectLowShadow, 0x004D5540, This, float, pFrame, float[3], tL, float, tYAngle, float, tHeightForCulling, void*, tWorld, GMOTION*, tMOTION, BOOL, tLoadSort );
+}
+
+//DISPLAY_SOBJECT
+void GSOBJECT::DisplaySObject( THISS, int tDrawSort, float pFrame, float tL[3], float tYAngle, float tHeightForCulling, GMOTION *tMOTION, BOOL tLoadSort )
+{
+	float tA[3];
+	float fScale[3] = { 0.0f, };
+    
+	if( This->mCheckValidState || GSOBJECT::Load( This, tLoadSort ) )
+    {
+        tA[0] = 0.0f;
+        tA[1] = tYAngle;
+        tA[2] = 0.0f;
+        fScale[0] = 1.0f;
+        fScale[1] = 1.0f;
+        fScale[2] = 1.0f;
+        mPOINTER[0].bIsRenderSOjbect25 = 1;
+        This->mLastUsedTime = mApp[0].hPresentElapsedSeconds;
+        TW2AddIn::MOTION2_FOR_GXD* pMOTION = NULL;
+        if( tMOTION )
+            pMOTION = GMOTION::GetMotionPointer( tMOTION, tLoadSort );
+        //if( tMOTION->UseForSObject( tLoadSort ) && pMOTION )
+	    if( !pMOTION )
+        {
+            pMOTION = &mGDATA[0].mBlankMotion2;
+	    }
+        TW2AddIn::SOBJECT2_FOR_GXD::Draw( &This->mDATA, tHeightForCulling, fScale, tL, tA, tDrawSort, pMOTION, pFrame, NULL, NULL, NULL );
+	}
+}
+void GSOBJECT::DisplaySObjectForEffect( THISS, int tDrawSort, TW2AddIn::TEXTURE_FOR_GXD *tTEXTURE, float pFrame, float tL[3], float tYAngle, float tHeightForCulling, GMOTION *tMOTION, BOOL tLoadSort )
+{
+	float tA[3];
+	float fScale[3] = { 0.0f, };
+
+	if( This->mCheckValidState || GSOBJECT::Load( This, tLoadSort ) )
+    {
+        tA[0] = 0.0f;
+        tA[1] = tYAngle;
+        tA[2] = 0.0f;
+        fScale[0] = 1.0f;
+        fScale[1] = 1.0f;
+        fScale[2] = 1.0f;
+        mPOINTER[0].bIsRenderSOjbect25 = 1;
+        This->mLastUsedTime = mApp[0].hPresentElapsedSeconds;
+        TW2AddIn::MOTION2_FOR_GXD* pMOTION = NULL;
+        if( tMOTION )
+            pMOTION = GMOTION::GetMotionPointer( tMOTION, tLoadSort );
+        //if( tMOTION->UseForSObject( tLoadSort ) && pMOTION )
+	    if( !pMOTION )
+        {
+            pMOTION = &mGDATA[0].mBlankMotion2;
+	    }
+        TW2AddIn::SOBJECT2_FOR_GXD::Draw( &This->mDATA, tHeightForCulling, fScale, tL, tA, tDrawSort, pMOTION, pFrame, tTEXTURE, NULL, NULL );
+	}
+}
+
+void GSOBJECT::SetUsedTime( THISS, float dTime )
+{
+	This->mCheckValidState = TRUE;
+	This->mLastUsedTime = dTime;
+}
+#endif
+
+void GSOBJECTWrapper()
+{
+	TRACE();
+
+//    #ifdef USE_MYGSOBJECT    
+//    #define gsAddr0    0x004D4C90//ctor
+//    #define gsAddr1    0x004D4D10//dtor
+//    #define gsAddr2    0x004D4D40//init
+//    #define gsAddr3    0x004D51E0//free
+//    #define gsAddr4    0x004D5220//load
+//    #define gsAddr5    0x004D52D0//processformemory
+//    #define gsAddr6    0x004D5310//getsobjectcoord
+//    #define gsAddr7    0x004D53D0//displaysobjectshadow
+//    #define gsAddr8    0x004D5540//displaysobjectlowshadow
+//    #define gsAddr9    0x004D56B0//displaysobject
+//    #define gsAddr10   0x004D5800//displaysobjectforeffect
+//    #define gsAddr11   0x004D5950//setusedtime
+//
+//    NDT( gsAddr0, GSOBJECT::CGSOBJECT );
+//    NDT( gsAddr1, GSOBJECT::DCGSOBJECT );
+//    NDT( gsAddr2, GSOBJECT::Init );
+//    NDT( gsAddr3, GSOBJECT::Free );
+//    NDT( gsAddr4, GSOBJECT::Load );
+//    NDT( gsAddr5, GSOBJECT::ProcessForMemory );
+//    NDT( gsAddr6, GSOBJECT::GetSObjectCoord );
+//    NDT( gsAddr7, GSOBJECT::DisplaySObject );
+//    NDT( gsAddr8, GSOBJECT::DisplaySObjectShadow );
+//    NDT( gsAddr9, GSOBJECT::DisplaySObjectLowShadow );
+//    NDT( gsAddr10, GSOBJECT::DisplaySObjectForEffect );
+//    NDT( gsAddr11, GSOBJECT::SetUsedTime );
+//    #endif
+}
+
+#ifdef ts2undef
+#undef THISC
+#undef THISS
+#undef pDATA
+#undef ppDATA
+#endif

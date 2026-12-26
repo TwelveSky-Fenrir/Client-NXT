@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="ExeEUM33|Win32">
+      <Configuration>ExeEUM33</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ExeM33|Win32">
+      <Configuration>ExeM33</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Exe|Win32">
+      <Configuration>Exe</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="test|Win32">
+      <Configuration>test</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{595B0802-B0D9-4841-B772-E2309D78691B}</ProjectGuid>
+    <RootNamespace>TwelveSky2UI</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v90</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Exe|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ExeM33|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='test|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v90</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ExeEUM33|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v90</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Exe|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ExeM33|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='test|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ExeEUM33|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>17.0.31912.81</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(SolutionDir)Build\</OutDir>
+    <IntDir>$(SolutionDir)Build\$(ProjectName)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Exe|Win32'">
+    <OutDir>$(SolutionDir)BuildExe\</OutDir>
+    <IntDir>$(SolutionDir)BuildExe\$(ProjectName)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ExeM33|Win32'">
+    <OutDir>$(SolutionDir)BuildExe33\</OutDir>
+    <IntDir>$(OutDir)Int\$(ProjectName)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='test|Win32'">
+    <OutDir>$(SolutionDir)BuildExe33\</OutDir>
+    <IntDir>$(OutDir)Int\$(ProjectName)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ExeEUM33|Win32'">
+    <OutDir>.\BuildExeEU33</OutDir>
+    <IntDir>$(OutDir)Int\$(ProjectName)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(DXSDK_DIR)Include;$(SolutionDir);$(SolutionDir)Core\oggvorbis\include;$(SolutionDir)\..\Server\Header;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences />
+      <EnableCOMDATFolding />
+      <LinkTimeCodeGeneration />
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)Lib;$(DXSDK_DIR)Lib\x86;$(SolutionDir)Core\oggvorbis\lib;</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Exe|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;_USREXE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(DXSDK_DIR)Include;$(SolutionDir);$(SolutionDir)Core\oggvorbis\include;$(SolutionDir)\Core\SilverLining\Include;$(SolutionDir)\..\Server\Header;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <UseUnicodeForAssemblerListing>
+      </UseUnicodeForAssemblerListing>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)Lib;$(DXSDK_DIR)Lib\x86;$(SolutionDir)Core\oggvorbis\lib;</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <EnableUAC>true</EnableUAC>
+      <UACUIAccess>false</UACUIAccess>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+    <PreBuildEvent>
+      <Message>
+      </Message>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ExeM33|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <PreprocessorDefinitions>M33;WIN32;NDEBUG;_WINDOWS;_USRDLL;_USREXE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(DXSDK_DIR)Include;$(SolutionDir);$(SolutionDir)Core\oggvorbis\include;$(SolutionDir)\Core\SilverLining\Include;$(SolutionDir)\..\Server\Header;$(SolutionDir)Lib\Awesomium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <UseUnicodeForAssemblerListing>
+      </UseUnicodeForAssemblerListing>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)Lib;$(DXSDK_DIR)Lib\x86;$(SolutionDir)Core\oggvorbis\lib;</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <EnableUAC>true</EnableUAC>
+      <UACUIAccess>false</UACUIAccess>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+    <PreBuildEvent>
+      <Message>
+      </Message>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='test|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <PreprocessorDefinitions>M33;WIN32;NDEBUG;_WINDOWS;_USRDLL;_USREXE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(DXSDK_DIR)Include;$(SolutionDir);$(SolutionDir)Core\oggvorbis\include;$(SolutionDir)\Core\SilverLining\Include;$(SolutionDir)\..\Server\Header;$(SolutionDir)Lib\Awesomium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <UseUnicodeForAssemblerListing>
+      </UseUnicodeForAssemblerListing>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)Lib;$(DXSDK_DIR)Lib\x86;$(SolutionDir)Core\oggvorbis\lib;</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <EnableUAC>true</EnableUAC>
+      <UACUIAccess>false</UACUIAccess>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+    <PreBuildEvent>
+      <Message>
+      </Message>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ExeEUM33|Win32'">
+    <ClCompile>
+      <Optimization>Full</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <PreprocessorDefinitions>LNW33EU;M33;WIN32;NDEBUG;_WINDOWS;_USRDLL;_USREXE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>
+      </PrecompiledHeaderFile>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <AdditionalIncludeDirectories>$(DXSDK_DIR)Include;$(SolutionDir);$(SolutionDir)Core\oggvorbis\include;$(SolutionDir)\Core\SilverLining\Include;$(SolutionDir)\..\Server\Header;$(SolutionDir)Lib\Awesomium\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <UseUnicodeForAssemblerListing>
+      </UseUnicodeForAssemblerListing>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>$(SolutionDir)Lib;$(DXSDK_DIR)Lib\x86;$(SolutionDir)Core\oggvorbis\lib;</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>
+      </IgnoreAllDefaultLibraries>
+      <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+      <EnableUAC>true</EnableUAC>
+      <UACUIAccess>false</UACUIAccess>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+    <PreBuildEvent>
+      <Command>
+      </Command>
+    </PreBuildEvent>
+    <PreBuildEvent>
+      <Message>
+      </Message>
+    </PreBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Server\Header\Protocol\MyAnimal.h" />
+    <ClInclude Include="..\Server\Header\Protocol\MyFactor.h" />
+    <ClInclude Include="H07_GUI.h" />
+    <ClInclude Include="NPCUI.h" />
+    <ClInclude Include="util\string.h" />
+    <ClInclude Include="webui\FileWatcher.h" />
+    <ClInclude Include="webui\method_dispatcher.h" />
+    <ClInclude Include="webui\WebBrowser.h" />
+    <ClInclude Include="webui\WebScript.h" />
+    <ClInclude Include="webui\webui.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Server\Header\Protocol\MyAnimal.cpp" />
+    <ClCompile Include="..\Server\Header\Protocol\MyFactor.cpp" />
+    <ClCompile Include="NPCUI.cpp" />
+    <ClCompile Include="S07_GUI01.cpp" />
+    <ClCompile Include="UI\ANIMALUI.cpp" />
+    <ClCompile Include="UI\AUTOCHECKUI.cpp" />
+    <ClCompile Include="UI\AUTOUI.cpp" />
+    <ClCompile Include="UI\AVATARUI.cpp" />
+    <ClCompile Include="UI\BASICUI.cpp" />
+    <ClCompile Include="UI\BOARDUI.cpp" />
+    <ClCompile Include="UI\BONUSUI.cpp" />
+    <ClCompile Include="UI\BOX_CBOXUI.cpp" />
+    <ClCompile Include="UI\BOX_MBOXUI.cpp" />
+    <ClCompile Include="UI\CAPSULE_SHOPUI.cpp" />
+    <ClCompile Include="UI\CHOICEUI.cpp" />
+    <ClCompile Include="UI\CHUGSOUNG_WAR_UI.cpp" />
+    <ClCompile Include="UI\COSTUMEUI.cpp" />
+    <ClCompile Include="UI\DREWARD_UI.cpp" />
+    <ClCompile Include="UI\DRUNKUI.cpp" />
+    <ClCompile Include="UI\FRIENDUI.cpp" />
+    <ClCompile Include="UI\GUILDUI.cpp" />
+    <ClCompile Include="UI\GUILD_RANKING_UI.cpp" />
+    <ClCompile Include="UI\HELPUI.cpp" />
+    <ClCompile Include="UI\HERORANKUI.cpp" />
+    <ClCompile Include="UI\HOISUNDO_UI.cpp" />
+    <ClCompile Include="UI\INVENUI.cpp" />
+    <ClCompile Include="UI\INVENUI_RIGHT_CLICK.cpp" />
+    <ClCompile Include="UI\INVENUI_HOVER.cpp" />
+    <ClCompile Include="UI\MIXSKILLUI.cpp" />
+    <ClCompile Include="UI\OPTIONUI.cpp" />
+    <ClCompile Include="UI\PARTYUI.cpp" />
+    <ClCompile Include="UI\PSHOPUI.cpp" />
+    <ClCompile Include="UI\QUESTUI.cpp" />
+    <ClCompile Include="UI\RANK_BUFF_UI.cpp" />
+    <ClCompile Include="UI\SKILLUI.cpp" />
+    <ClCompile Include="UI\SPECIAL_SHOP.cpp" />
+    <ClCompile Include="UI\STATUI.cpp" />
+    <ClCompile Include="UI\STELLARUI.cpp" />
+    <ClCompile Include="UI\TRADEUI.cpp" />
+    <ClCompile Include="UI\TRAVELSTORE_UI.cpp" />
+    <ClCompile Include="UI\TRIBEBANKUI.cpp" />
+    <ClCompile Include="UI\TRIBENOTICEUI.cpp" />
+    <ClCompile Include="UI\TRIBENOTIFYUI.cpp" />
+    <ClCompile Include="UI\TRIBESKILLUI.cpp" />
+    <ClCompile Include="UI\TRIBEUI.cpp" />
+    <ClCompile Include="UI\TRIBEVOTEUI.cpp" />
+    <ClCompile Include="UI\WORLDCHATUI.cpp" />
+    <ClCompile Include="UI_NPC\NPC_001_TALK.cpp" />
+    <ClCompile Include="UI_NPC\NPC_003_EXIT.cpp" />
+    <ClCompile Include="UI_NPC\NPC_045.cpp" />
+    <ClCompile Include="UI_NPC\NPC_050.cpp" />
+    <ClCompile Include="UI_NPC\NPC_B4G_ENTER.cpp" />
+    <ClCompile Include="UI_NPC\NPC_BLOOD_SHOP.cpp" />
+    <ClCompile Include="UI_NPC\NPC_DAILY_MISSION.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_ABILITY.cpp" />
+    <ClCompile Include="UI_NPC\NPC_REQUIEM_R.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_CAPTIAN_GUARD.cpp" />
+    <ClCompile Include="UI_NPC\NPC_CASH_SHOP.cpp" />
+    <ClCompile Include="UI_NPC\NPC_CLAN_LEADER.cpp" />
+    <ClCompile Include="UI_NPC\NPC_CLAN_WEAPON.cpp" />
+    <ClCompile Include="UI_NPC\NPC_CONVERT_CP_TO_ITEM.cpp" />
+    <ClCompile Include="UI_NPC\NPC_CONVERT_PLAY_TIME_TO_TEACH_POINT.cpp" />
+    <ClCompile Include="UI_NPC\NPC_CONVERT_TEACH_POINT_TO_CP.cpp" />
+    <ClCompile Include="UI_NPC\NPC_MAKE_ITEM.cpp" />
+    <ClCompile Include="UI_NPC\NPC_DICE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_Fortress_Lost_Soul.cpp" />
+    <ClCompile Include="UI_NPC\NPC_GUILD_CREATE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_DESTROY.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_DOWN_GRADE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_GUILD_EXPAND.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_ENCHANT.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_COMBINE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_EXCHANGE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_REFINE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_JOIN_NANGIN.cpp" />
+    <ClCompile Include="UI_NPC\NPC_LEARN_SKILL.cpp" />
+    <ClCompile Include="UI_NPC\NPC_LEARN_SKILL2.cpp" />
+    <ClCompile Include="UI_NPC\NPC_MAKE_PET.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SOCKET_GEM_REMOVE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_QUEST.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SAVE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SEARCH_BUY.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SHOP.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SKY_CLAN_BACK_TRIBE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SKY_UP.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SOCKET_GEM_MAKE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SOCKET_EXTEND.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SOCKET_ITEM.cpp" />
+    <ClCompile Include="UI_NPC\NPC_SOCKET_REMOVE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_STAT_RESET.cpp" />
+    <ClCompile Include="UI_NPC\NPC_STORE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_MEET_ELDER.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TELEPORT.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_UNSEAL.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_UP_GRADE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ITEM_UPLV.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_GUARD.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_RWH.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TELEPORT_TO_TOWN.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TIME_EFFECT.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TRANSFER_ACCOUNT.cpp" />
+    <ClCompile Include="UI_NPC\NPC_TRANSFER_SCROLL.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_REFINE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_UNSEAL.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_UPGRADE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_WAR_ENTER.cpp" />
+    <ClCompile Include="UI_NPC\NPC_ULTIMATE_WAR_REGISTER.cpp" />
+    <ClCompile Include="UI_NPC\NPC_UPGRADE_HALO.cpp" />
+    <ClCompile Include="UI_NPC\NPC_UPGRADE_REBIRTH.cpp" />
+    <ClCompile Include="UI_NPC\NPC_UPGRADE_TITLE.cpp" />
+    <ClCompile Include="UI_NPC\NPC_VOD.cpp" />
+    <ClCompile Include="webui\FileWatcher.cpp" />
+    <ClCompile Include="webui\method_dispatcher.cpp" />
+    <ClCompile Include="webui\WebBrowser.cpp" />
+    <ClCompile Include="webui\WebScript.cpp" />
+    <ClCompile Include="webui\webui.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

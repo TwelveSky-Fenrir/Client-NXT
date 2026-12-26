@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Core\TW2AddIn\CAtmosphere.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\CRenderStateMgr.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\CTEXTURE_FOR_GXD.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\CTextureStageStateMgr.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\GXDCore.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\IMAGE_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\MESH_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\MOBJECT_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\MOTION_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\POBJECT_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\PSYSTEM_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\SKIN_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\SKY_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\SOBJECT_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\SOUNDDATA_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\TEXTURE_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\WORLD_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\MOTION2_FOR_GXD.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\SKIN2_FOR_GXD.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\TW2AddIn\SOBJECT2_FOR_GXD.cpp">
+      <Filter>TW2AddIn</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\SOBJECT3_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\GXD\SKIN3_FOR_GXD.cpp">
+      <Filter>GXD</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\Math.h" />
+    <ClInclude Include="Core\ShareHeader.h" />
+    <ClInclude Include="Core\TW2AddIn\CAtmosphere.h">
+      <Filter>TW2AddIn</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\TW2AddIn\CRenderStateMgr.h">
+      <Filter>TW2AddIn</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\TW2AddIn\CTextureStageStateMgr.h">
+      <Filter>TW2AddIn</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\GXD\GXD.h">
+      <Filter>GXD</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\TW2AddIn\GXDHeader.h">
+      <Filter>TW2AddIn</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\ZlibScope.h">
+      <Filter>Scope</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\Memory.h">
+      <Filter>Scope</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\FileScope.h">
+      <Filter>Scope</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="GXD">
+      <UniqueIdentifier>{802bf3c1-2ad2-4e61-bcae-08ab04468e6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TW2AddIn">
+      <UniqueIdentifier>{e2722fcc-6933-4d16-b4eb-480c01b80ce4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scope">
+      <UniqueIdentifier>{002bb0dc-bfc7-4f94-8f74-131bdbb80e35}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

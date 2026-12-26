@@ -1,0 +1,45 @@
+﻿  Utils.cpp
+  virtualbox.cpp
+  vmware.cpp
+  antivm.cpp
+  HttpModule.cpp
+  AntiMultiClientModule.cpp
+  main.cpp
+C:\Users\Administrator\Desktop\NXT\Client\Lib/http-client-c/src/http-client-c.h(28): warning C4068: unknown pragma
+C:\Users\Administrator\Desktop\NXT\Client\Lib/http-client-c/src/http-client-c.h(50): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cstdio(49): warning C4995: 'gets': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cstdio(53): warning C4995: 'sprintf': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cstdio(56): warning C4995: 'vsprintf': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cstring(22): warning C4995: 'strcat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cstring(23): warning C4995: 'strcpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cwchar(36): warning C4995: 'swprintf': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cwchar(37): warning C4995: 'vswprintf': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cwchar(39): warning C4995: 'wcscat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\cwchar(41): warning C4995: 'wcscpy': name was marked as #pragma deprecated
+C:\Users\Administrator\Desktop\NXT\Client\Lib/http-client-c/src/http-client-c.h(217): warning C4018: '<' : signed/unsigned mismatch
+C:\Users\Administrator\Desktop\NXT\Client\Lib/http-client-c/src/http-client-c.h(169): warning C4101: 'buf' : unreferenced local variable
+c:\users\administrator\desktop\nxt\client\lib\http-client-c\src\http-client-c.h(100): warning C4715: 'handle_redirect_get' : not all control paths return a value
+c:\users\administrator\desktop\nxt\client\lib\http-client-c\src\http-client-c.h(126): warning C4715: 'handle_redirect_head' : not all control paths return a value
+c:\users\administrator\desktop\nxt\client\lib\http-client-c\src\http-client-c.h(152): warning C4715: 'handle_redirect_post' : not all control paths return a value
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(374): warning C4995: 'strcat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(376): warning C4995: 'strcpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1071): warning C4995: 'wcscat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1073): warning C4995: 'wcscpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(374): warning C4995: 'strcat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(376): warning C4995: 'strcpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(374): warning C4995: 'strcat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(376): warning C4995: 'strcpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1071): warning C4995: 'wcscat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1073): warning C4995: 'wcscpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(374): warning C4995: 'strcat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(376): warning C4995: 'strcpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1071): warning C4995: 'wcscat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1073): warning C4995: 'wcscpy': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1071): warning C4995: 'wcscat': name was marked as #pragma deprecated
+C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\include\intrin.h(1073): warning C4995: 'wcscpy': name was marked as #pragma deprecated
+detectvm\src\antivm.cpp(32): warning C4995: 'sprintf': name was marked as #pragma deprecated
+detectvm\src\antivm.cpp(36): warning C4995: 'sprintf': name was marked as #pragma deprecated
+detectvm\src\antivm.cpp(40): warning C4995: 'sprintf': name was marked as #pragma deprecated
+detectvm\src\antivm.cpp(44): warning C4995: 'sprintf': name was marked as #pragma deprecated
+anti\Utils.cpp(862): warning C4409: illegal instruction size
+C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Microsoft.CppBuild.targets(1029,5): error MSB3191: "L:\01_TwelveSky2\Nexus\12SKY2_NXT" dizini oluşturulamıyor. 'L:\01_TwelveSky2\Nexus\12SKY2_NXT' yolunun bir parçası bulunamadı.
